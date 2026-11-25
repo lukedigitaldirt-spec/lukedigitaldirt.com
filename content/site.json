@@ -13,7 +13,8 @@
       { "label": "Work", "href": "work.html" },
       { "label": "SiteLogix", "href": "sitelogix.html" },
       { "label": "Free Skills", "href": "skills.html" },
-      { "label": "Research", "href": "research.html" }
+      { "label": "Research", "href": "research.html" },
+      { "label": "Contact", "href": "contact.html" }
     ],
     "ticker": {
       "show": true,
@@ -62,9 +63,9 @@
         {
           "type": "hero",
           "full": true,
-          "eyebrow": "Scope Hound LLC · Construction systems",
-          "title": "Measure.\nMove.\nSign off.",
-          "lead": "Project systems for construction. Field data in, clean records out. Human in the loop.",
+          "eyebrow": "Scope Hound LLC · Project systems for construction",
+          "title": "Grow the firm\nyou already run.",
+          "lead": "We build project systems for existing construction businesses: field data in, clean records out, and the scheduling and logistics to keep pace as you take on more work. Human in the loop.",
           "buttons": [
             { "label": "See the work", "href": "work.html", "style": "primary" },
             { "label": "Free skills", "href": "skills.html", "style": "ghost" }
@@ -78,6 +79,19 @@
             { "value": "34", "label": "Project records" },
             { "value": "$71M+", "label": "Contract value on record" },
             { "value": "$25.1M", "label": "GMPs co-built" }
+          ]
+        },
+        {
+          "type": "scrub",
+          "eyebrow": "SiteLogix · 4D logistics",
+          "title": "The logistics model, built from the schedule.",
+          "lead": "Crane, gates, laydown and deliveries placed in time against each activity. Scroll to run the schedule forward.",
+          "src": "assets/media/sitelogix-preview.mp4",
+          "poster": "assets/media/sitelogix-poster.jpg",
+          "label": "SiteLogix 3D site model, scrubbed through the construction schedule as the page scrolls",
+          "badge": "Demo · In development",
+          "buttons": [
+            { "label": "Open SiteLogix", "href": "sitelogix.html", "style": "ghost" }
           ]
         },
         {
@@ -295,6 +309,33 @@
           "items": [],
           "buttons": [
             { "label": "All articles on LinkedIn →", "href": "https://www.linkedin.com/in/digitaldirt/recent-activity/articles/", "style": "ghost" }
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "file": "contact.html",
+      "title": "Contact — Scope Hound LLC",
+      "description": "Contact Luke D'Amato at Scope Hound LLC about project systems for an existing construction business.",
+      "banner": "",
+      "sections": [
+        {
+          "type": "hero",
+          "eyebrow": "Contact",
+          "title": "Talk through your project.",
+          "lead": "Send the schedule, the logistics problem or the growth question. Email is the fastest way to reach me.",
+          "buttons": [
+            { "label": "Email Luke", "href": "mailto:lukedigitaldirt@gmail.com?subject=Project%20enquiry", "style": "primary" }
+          ]
+        },
+        {
+          "type": "text",
+          "eyebrow": "About",
+          "title": "Luke D'Amato, founder.",
+          "lead": "",
+          "body": "Luke D'Amato runs Scope Hound LLC from Connecticut. Since 2021 he has built and run 22 project systems on live construction jobs, across 34 project records and more than $71M of contract value.\n\nThe systems cover field capture, information pipelines and project logistics. A person reviews every output before it is recorded.",
+          "buttons": [
+            { "label": "Download the project record", "href": "index.html#downloads", "style": "ghost" }
           ]
         }
       ]

@@ -258,3 +258,25 @@ body.preview .hero h1,body.preview .hero .lead,body.preview .hero .eyebrow{anima
 .grid>*,.stats>*,.kit>*{min-width:0;}
 .display{overflow-wrap:break-word;}
 @media (max-width:480px){.stat{padding:20px 16px;}.stat b{font-size:28px;}.card{padding:22px;}}
+
+/* scroll-scrubbed video: the section is tall, the frame sticks, the playhead follows the scroll */
+.scrub{height:260vh;position:relative;}
+.scrub-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;}
+.scrub-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;}
+.scrub-copy{grid-column:1 / span 5;}
+.scrub-copy h2.display{font-size:clamp(26px,2.8vw,40px);}
+.scrub-copy .lead{margin-top:20px;}
+.scrub-frame{grid-column:7 / span 6;}
+.scrub-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--hair2);}
+.scrub-bar span{display:block;height:100%;width:0;background:var(--accent);}
+@media (max-width:760px){
+  .scrub{height:auto;}
+  .scrub-sticky{position:static;height:auto;padding:56px 0;display:block;}
+  .scrub-grid{display:block;}
+  .scrub-copy{margin-bottom:24px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .scrub{height:auto;}
+  .scrub-sticky{position:static;height:auto;padding:56px 0;display:block;}
+  .scrub-grid{display:block;} .scrub-copy{margin-bottom:24px;}
+}

@@ -83,13 +83,13 @@
         },
         {
           "type": "scrub",
-          "eyebrow": "SiteLogix · 4D logistics",
-          "title": "The logistics model, built from the schedule.",
-          "lead": "Crane, gates, laydown and deliveries placed in time against each activity. Scroll to run the schedule forward.",
-          "src": "assets/media/sitelogix-preview.mp4",
-          "poster": "assets/media/sitelogix-poster.jpg",
-          "label": "SiteLogix 3D site model, scrubbed through the construction schedule as the page scrolls",
-          "badge": "Demo · In development",
+          "eyebrow": "4D Gantt · Phased build-out",
+          "title": "The 4D Gantt, built from the schedule.",
+          "lead": "Each sequence of the build takes its own colour on the floor plan and on its line of the Gantt. Scroll to run the fit-out through the schedule.",
+          "src": "assets/media/4d-build-out-720p.mp4",
+          "poster": "assets/media/4d-build-out-poster.jpg",
+          "label": "4D phased build-out of a 15th-floor corporate office fit-out, run through its schedule as the page scrolls",
+          "badge": "4D build-out · 2026",
           "buttons": [
             { "label": "Open SiteLogix", "href": "sitelogix.html", "style": "ghost" }
           ]

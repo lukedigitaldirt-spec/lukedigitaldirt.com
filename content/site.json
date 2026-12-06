@@ -9,25 +9,58 @@
     "mark": "SH",
     "tagline": "Measure. Move. Sign off.",
     "nav": [
-      { "label": "Home", "href": "index.html" },
-      { "label": "Work", "href": "work.html" },
-      { "label": "SiteLogix", "href": "sitelogix.html" },
-      { "label": "Free Skills", "href": "skills.html" },
-      { "label": "Research", "href": "research.html" },
-      { "label": "Contact", "href": "contact.html" }
+      {
+        "label": "Home",
+        "href": "index.html"
+      },
+      {
+        "label": "Work",
+        "href": "work.html"
+      },
+      {
+        "label": "SiteLogix",
+        "href": "sitelogix.html"
+      },
+      {
+        "label": "Free Skills",
+        "href": "skills.html"
+      },
+      {
+        "label": "Research",
+        "href": "research.html"
+      },
+      {
+        "label": "Contact",
+        "href": "contact.html"
+      }
     ],
     "ticker": {
       "show": true,
       "href": "research.html",
       "label": "Digital Dirt — Project Systems",
-      "items": ["Research incubator", "Projections", "Forecasting", "Conclusions", "Lessons learned", "Best practices", "AI skills", "Article series on LinkedIn"]
+      "items": [
+        "Research incubator",
+        "Projections",
+        "Forecasting",
+        "Conclusions",
+        "Lessons learned",
+        "Best practices",
+        "AI skills",
+        "Article series on LinkedIn"
+      ]
     },
     "footer": {
       "cred": "Connecticut · 34 project records · $71M+ contract value on record · 22 systems built and run, 2021–2026.",
       "legal": "© {year} Scope Hound LLC. All rights reserved. Content, designs, animations, and code on this site may not be copied, reproduced, or redistributed without written permission.",
       "links": [
-        { "label": "LinkedIn", "href": "https://www.linkedin.com/in/digitaldirt/" },
-        { "label": "Email", "href": "mailto:lukedigitaldirt@gmail.com" }
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/digitaldirt/"
+        },
+        {
+          "label": "Email",
+          "href": "mailto:lukedigitaldirt@gmail.com"
+        }
       ]
     },
     "theme": {
@@ -42,7 +75,19 @@
       }
     },
     "background": {
-      "objects": ["lidar", "drone", "irgun", "hardhat", "cone", "container", "cabinet", "foldertree", "controller", "shield", "terminal"],
+      "objects": [
+        "lidar",
+        "drone",
+        "irgun",
+        "hardhat",
+        "cone",
+        "container",
+        "cabinet",
+        "foldertree",
+        "controller",
+        "shield",
+        "terminal"
+      ],
       "count": 14,
       "mobileCount": 8,
       "speed": 1,
@@ -61,37 +106,369 @@
       "banner": "",
       "sections": [
         {
-          "type": "hero",
-          "full": true,
+          "type": "film-hero",
           "eyebrow": "Scope Hound LLC · Project systems for construction",
           "title": "Grow the firm\nyou already run.",
           "lead": "We build project systems for existing construction businesses: field data in, clean records out, and the scheduling and logistics to keep pace as you take on more work. Human in the loop.",
           "buttons": [
-            { "label": "See the work", "href": "work.html", "style": "primary" },
-            { "label": "Free skills", "href": "skills.html", "style": "ghost" }
+            {
+              "label": "See the work",
+              "href": "work.html",
+              "style": "primary"
+            },
+            {
+              "label": "Free skills",
+              "href": "skills.html",
+              "style": "ghost"
+            }
           ],
-          "hint": "Hover a tool"
+          "badge": "4D build-out · 2026",
+          "src": "assets/media/4d-build-out-720p.mp4",
+          "poster": "assets/media/4d-build-out-poster.jpg",
+          "label": "4D phased build-out of a 15th-floor corporate office fit-out, run through its schedule as the page scrolls"
         },
         {
           "type": "stats",
           "items": [
-            { "value": "22", "label": "Systems built & run" },
-            { "value": "34", "label": "Project records" },
-            { "value": "$71M+", "label": "Contract value on record" },
-            { "value": "$25.1M", "label": "GMPs co-built" }
+            {
+              "value": "22",
+              "label": "Systems built & run"
+            },
+            {
+              "value": "34",
+              "label": "Project records"
+            },
+            {
+              "value": "$71M+",
+              "label": "Contract value on record"
+            },
+            {
+              "value": "$25.1M",
+              "label": "GMPs co-built"
+            }
           ]
         },
         {
-          "type": "scrub",
-          "eyebrow": "4D Gantt · Phased build-out",
-          "title": "The 4D Gantt, built from the schedule.",
-          "lead": "Each sequence of the build takes its own colour on the floor plan and on its line of the Gantt. Scroll to run the fit-out through the schedule.",
-          "src": "assets/media/4d-build-out-720p.mp4",
-          "poster": "assets/media/4d-build-out-poster.jpg",
-          "label": "4D phased build-out of a 15th-floor corporate office fit-out, run through its schedule as the page scrolls",
-          "badge": "4D build-out · 2026",
+          "type": "chapters",
+          "eyebrow": "4D · Scroll the build",
+          "title": "Raw material, installed in order.",
+          "lead": "Corporate office fit-out, 15th floor, Boston high-rise. Eight sequences, one colour each, on the floor plan and on the schedule. Scroll to run the build.",
+          "axisStart": "2025-07-28",
+          "axisEnd": "2025-11-28",
+          "note": "Planned dates from the project schedule, July 2025.",
+          "items": [
+            {
+              "name": "Enabling & demo",
+              "title": "Enabling & demolition",
+              "color": "#185399",
+              "start": "2025-07-28",
+              "finish": "2025-08-11",
+              "days": 11,
+              "text": "Temporary protection, ductwork and VAVs out, floor ground, walls laid out. Floor-wide.",
+              "chain": [
+                {
+                  "date": "2025-07-28",
+                  "label": "Temporary protection in"
+                },
+                {
+                  "date": "2025-07-30",
+                  "label": "Floor ground"
+                },
+                {
+                  "date": "2025-08-04",
+                  "label": "Walls laid out, west"
+                },
+                {
+                  "date": "2025-08-11",
+                  "label": "Chalk-walk with owner and architect",
+                  "ins": true
+                }
+              ]
+            },
+            {
+              "name": "Restrooms",
+              "title": "Restroom renovations",
+              "color": "#984817",
+              "start": "2025-08-01",
+              "finish": "2025-10-10",
+              "days": 51,
+              "text": "Demo, then the inspection before the walls close, then tile, fixtures and partitions.",
+              "chain": [
+                {
+                  "date": "2025-08-04",
+                  "label": "Plumbing fixtures demoed"
+                },
+                {
+                  "date": "2025-09-08",
+                  "label": "In-wall inspection, City of Boston",
+                  "ins": true
+                },
+                {
+                  "date": "2025-09-24",
+                  "label": "Floor tile"
+                },
+                {
+                  "date": "2025-09-26",
+                  "label": "Wall tile"
+                },
+                {
+                  "date": "2025-10-03",
+                  "label": "Fixtures"
+                },
+                {
+                  "date": "2025-10-09",
+                  "label": "Partitions"
+                }
+              ]
+            },
+            {
+              "name": "West",
+              "title": "West",
+              "color": "#005c57",
+              "start": "2025-08-11",
+              "finish": "2025-10-31",
+              "days": 60,
+              "text": "Walls framed and boarded, ceiling grid hung, then flooring.",
+              "chain": [
+                {
+                  "date": "2025-08-11",
+                  "label": "Frame walls"
+                },
+                {
+                  "date": "2025-08-26",
+                  "label": "In-wall inspection",
+                  "ins": true
+                },
+                {
+                  "date": "2025-08-27",
+                  "label": "Board (drywall)"
+                },
+                {
+                  "date": "2025-09-12",
+                  "label": "Ceiling grid"
+                },
+                {
+                  "date": "2025-10-20",
+                  "label": "Above-ceiling inspection",
+                  "ins": true
+                },
+                {
+                  "date": "2025-10-24",
+                  "label": "Flooring"
+                }
+              ]
+            },
+            {
+              "name": "North",
+              "title": "North",
+              "color": "#835601",
+              "start": "2025-08-07",
+              "finish": "2025-11-19",
+              "days": 75,
+              "text": "The largest sequence: break room, conference, offices and server room.",
+              "chain": [
+                {
+                  "date": "2025-08-14",
+                  "label": "Frame walls"
+                },
+                {
+                  "date": "2025-09-02",
+                  "label": "In-wall inspection",
+                  "ins": true
+                },
+                {
+                  "date": "2025-09-03",
+                  "label": "Board (drywall)"
+                },
+                {
+                  "date": "2025-09-19",
+                  "label": "Ceiling grid"
+                },
+                {
+                  "date": "2025-10-28",
+                  "label": "Flooring"
+                },
+                {
+                  "date": "2025-10-31",
+                  "label": "Above-ceiling inspection",
+                  "ins": true
+                }
+              ]
+            },
+            {
+              "name": "South",
+              "title": "South",
+              "color": "#983f5d",
+              "start": "2025-08-19",
+              "finish": "2025-11-17",
+              "days": 65,
+              "text": "Office, reception, huddle, board and conference rooms.",
+              "chain": [
+                {
+                  "date": "2025-08-19",
+                  "label": "Frame walls"
+                },
+                {
+                  "date": "2025-09-10",
+                  "label": "In-wall inspection",
+                  "ins": true
+                },
+                {
+                  "date": "2025-09-11",
+                  "label": "Board (drywall)"
+                },
+                {
+                  "date": "2025-10-13",
+                  "label": "Ceiling grid"
+                },
+                {
+                  "date": "2025-10-29",
+                  "label": "Flooring"
+                },
+                {
+                  "date": "2025-11-07",
+                  "label": "Above-ceiling inspection",
+                  "ins": true
+                }
+              ]
+            },
+            {
+              "name": "East",
+              "title": "East",
+              "color": "#045d1b",
+              "start": "2025-08-22",
+              "finish": "2025-11-21",
+              "days": 66,
+              "text": "The east bay: walls, ceiling and flooring.",
+              "chain": [
+                {
+                  "date": "2025-08-22",
+                  "label": "Frame walls"
+                },
+                {
+                  "date": "2025-09-15",
+                  "label": "In-wall inspection",
+                  "ins": true
+                },
+                {
+                  "date": "2025-09-16",
+                  "label": "Board (drywall)"
+                },
+                {
+                  "date": "2025-10-16",
+                  "label": "Ceiling grid"
+                },
+                {
+                  "date": "2025-11-10",
+                  "label": "Above-ceiling inspection",
+                  "ins": true
+                },
+                {
+                  "date": "2025-11-17",
+                  "label": "Flooring"
+                }
+              ]
+            },
+            {
+              "name": "Elevator lobby",
+              "title": "Elevator lobby",
+              "color": "#5b5998",
+              "start": "2025-08-14",
+              "finish": "2025-11-11",
+              "days": 64,
+              "text": "Ceiling demo, gypsum ceiling, wall paneling and lights.",
+              "chain": [
+                {
+                  "date": "2025-08-14",
+                  "label": "Ceiling demo"
+                },
+                {
+                  "date": "2025-09-15",
+                  "label": "Ceiling framing"
+                },
+                {
+                  "date": "2025-09-18",
+                  "label": "Above-ceiling inspection",
+                  "ins": true
+                },
+                {
+                  "date": "2025-10-29",
+                  "label": "Flooring"
+                },
+                {
+                  "date": "2025-11-03",
+                  "label": "Wall paneling"
+                },
+                {
+                  "date": "2025-11-11",
+                  "label": "Lights"
+                }
+              ]
+            },
+            {
+              "name": "Furnishings",
+              "title": "Furnishings & set-up",
+              "color": "#94473d",
+              "start": "2025-08-26",
+              "finish": "2025-11-24",
+              "days": 65,
+              "text": "Owner-supplied furniture follows the sequences west to east. Demountable partitions and air balancing close it out.",
+              "chain": [
+                {
+                  "date": "2025-10-28",
+                  "label": "Furniture, west"
+                },
+                {
+                  "date": "2025-11-05",
+                  "label": "Furniture, north"
+                },
+                {
+                  "date": "2025-11-12",
+                  "label": "Furniture, south"
+                },
+                {
+                  "date": "2025-11-17",
+                  "label": "Demountable partitions"
+                },
+                {
+                  "date": "2025-11-19",
+                  "label": "Furniture, east"
+                },
+                {
+                  "date": "2025-11-19",
+                  "label": "Air balancing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "eyebrow": "The build",
+          "title": "In numbers.",
+          "items": [
+            {
+              "kicker": "15th floor",
+              "title": "Corporate office fit-out",
+              "text": "Boston high-rise. Planned from the project schedule; client and project names removed."
+            },
+            {
+              "kicker": "Schedule",
+              "title": "86 work days",
+              "text": "Construction Jul 28 to Nov 24, 2025, then closeout to Nov 28."
+            },
+            {
+              "kicker": "Activities",
+              "title": "266 scheduled",
+              "text": "Eight construction sequences, each in its own colour on the floor and on the schedule."
+            }
+          ],
           "buttons": [
-            { "label": "Open SiteLogix", "href": "sitelogix.html", "style": "ghost" }
+            {
+              "label": "Open SiteLogix",
+              "href": "sitelogix.html",
+              "style": "ghost"
+            }
           ]
         },
         {
@@ -100,12 +477,36 @@
           "title": "Field capture.",
           "lead": "The tools that turn a site into data.",
           "items": [
-            { "shape": "lidar", "label": "LiDAR scanner", "text": "Point clouds for as-builts and clash checks." },
-            { "shape": "drone", "label": "DJI drone", "text": "Progress and logistics from above." },
-            { "shape": "irgun", "label": "IR thermometer", "text": "Surface temps for curing, MEP, and envelope." },
-            { "shape": "hardhat", "label": "Safety systems", "text": "Hazards logged where they're found." },
-            { "shape": "container", "label": "Supply chain", "text": "Deliveries tracked from release to laydown." },
-            { "shape": "cabinet", "label": "Filing architecture", "text": "One naming rule. Every record findable." }
+            {
+              "shape": "lidar",
+              "label": "LiDAR scanner",
+              "text": "Point clouds for as-builts and clash checks."
+            },
+            {
+              "shape": "drone",
+              "label": "DJI drone",
+              "text": "Progress and logistics from above."
+            },
+            {
+              "shape": "irgun",
+              "label": "IR thermometer",
+              "text": "Surface temps for curing, MEP, and envelope."
+            },
+            {
+              "shape": "hardhat",
+              "label": "Safety systems",
+              "text": "Hazards logged where they're found."
+            },
+            {
+              "shape": "container",
+              "label": "Supply chain",
+              "text": "Deliveries tracked from release to laydown."
+            },
+            {
+              "shape": "cabinet",
+              "label": "Filing architecture",
+              "text": "One naming rule. Every record findable."
+            }
           ]
         },
         {
@@ -115,9 +516,27 @@
           "title": "What I build.",
           "lead": "",
           "items": [
-            { "kicker": "Watch", "title": "Radars", "text": "Bids, mail, and budgets watched and flagged.", "anim": "radar", "caption": "Connecticut · live signals" },
-            { "kicker": "Act", "title": "Agents", "text": "Taught one skill each. They know when to call you.", "anim": "agents", "caption": "Lead agent teaching a skill" },
-            { "kicker": "Keep", "title": "Records", "text": "Named, filed, and traceable to a source.", "anim": "records", "caption": "Bad filename → standard name" }
+            {
+              "kicker": "Watch",
+              "title": "Radars",
+              "text": "Bids, mail, and budgets watched and flagged.",
+              "anim": "radar",
+              "caption": "Connecticut · live signals"
+            },
+            {
+              "kicker": "Act",
+              "title": "Agents",
+              "text": "Taught one skill each. They know when to call you.",
+              "anim": "agents",
+              "caption": "Lead agent teaching a skill"
+            },
+            {
+              "kicker": "Keep",
+              "title": "Records",
+              "text": "Named, filed, and traceable to a source.",
+              "anim": "records",
+              "caption": "Bad filename → standard name"
+            }
           ]
         },
         {
@@ -132,9 +551,26 @@
           "title": "Where code meets the building.",
           "lead": "Controls, software, and the security between them.",
           "items": [
-            { "shape": "controller", "kicker": "Building logic", "title": "Controls & sequences", "text": "How a building decides: points, sequences, trends." },
-            { "shape": "shield", "kicker": "Cybersecurity · In progress", "title": "SANS Technology Institute", "text": "Coursework through SANS.edu, focused on the systems buildings run on.", "href": "https://www.sans.edu", "linkLabel": "sans.edu ↗" },
-            { "shape": "terminal", "kicker": "Programming", "title": "Agents & pipelines", "text": "Code that runs on live jobs: agents, trackers, web apps." }
+            {
+              "shape": "controller",
+              "kicker": "Building logic",
+              "title": "Controls & sequences",
+              "text": "How a building decides: points, sequences, trends."
+            },
+            {
+              "shape": "shield",
+              "kicker": "Cybersecurity · In progress",
+              "title": "SANS Technology Institute",
+              "text": "Coursework through SANS.edu, focused on the systems buildings run on.",
+              "href": "https://www.sans.edu",
+              "linkLabel": "sans.edu ↗"
+            },
+            {
+              "shape": "terminal",
+              "kicker": "Programming",
+              "title": "Agents & pipelines",
+              "text": "Code that runs on live jobs: agents, trackers, web apps."
+            }
           ]
         },
         {
@@ -146,10 +582,34 @@
           "requestLabel": "Request it.",
           "requestHref": "mailto:lukedigitaldirt@gmail.com?subject=Download%20password%20request",
           "items": [
-            { "kind": "Résumé", "title": "Project Technology", "meta": "PDF · 2 pages", "src": "assets/vault/resume-project-technology.bin", "file": "LDamato_Resume_Project-Technology_2026-10.pdf" },
-            { "kind": "Résumé", "title": "Estimating & Precon", "meta": "PDF · 2 pages", "src": "assets/vault/resume-precon.bin", "file": "LDamato_Resume_Estimating-Precon_2026-10.pdf" },
-            { "kind": "Project record", "title": "34 Projects · $71M+", "meta": "PDF · 3 pages", "src": "assets/vault/project-record.bin", "file": "LDamato_Project-and-Estimating-Record_2026.pdf" },
-            { "kind": "Systems portfolio", "title": "Radars & Pipelines", "meta": "PDF · 2 pages", "src": "assets/vault/systems-portfolio.bin", "file": "LDamato_Systems-and-Radars-Portfolio_2026-10.pdf" }
+            {
+              "kind": "Résumé",
+              "title": "Project Technology",
+              "meta": "PDF · 2 pages",
+              "src": "assets/vault/resume-project-technology.bin",
+              "file": "LDamato_Resume_Project-Technology_2026-10.pdf"
+            },
+            {
+              "kind": "Résumé",
+              "title": "Estimating & Precon",
+              "meta": "PDF · 2 pages",
+              "src": "assets/vault/resume-precon.bin",
+              "file": "LDamato_Resume_Estimating-Precon_2026-10.pdf"
+            },
+            {
+              "kind": "Project record",
+              "title": "34 Projects · $71M+",
+              "meta": "PDF · 3 pages",
+              "src": "assets/vault/project-record.bin",
+              "file": "LDamato_Project-and-Estimating-Record_2026.pdf"
+            },
+            {
+              "kind": "Systems portfolio",
+              "title": "Radars & Pipelines",
+              "meta": "PDF · 2 pages",
+              "src": "assets/vault/systems-portfolio.bin",
+              "file": "LDamato_Systems-and-Radars-Portfolio_2026-10.pdf"
+            }
           ]
         }
       ]
@@ -169,10 +629,22 @@
         {
           "type": "stats",
           "items": [
-            { "value": "$71M+", "label": "Contract value on record" },
-            { "value": "$25.1M", "label": "GMPs co-built" },
-            { "value": "2,834", "label": "Schedule activities benchmarked" },
-            { "value": "06", "label": "Sectors worked" }
+            {
+              "value": "$71M+",
+              "label": "Contract value on record"
+            },
+            {
+              "value": "$25.1M",
+              "label": "GMPs co-built"
+            },
+            {
+              "value": "2,834",
+              "label": "Schedule activities benchmarked"
+            },
+            {
+              "value": "06",
+              "label": "Sectors worked"
+            }
           ]
         },
         {
@@ -182,14 +654,54 @@
           "title": "Systems.",
           "lead": "Human in the loop. Every number traces to a source.",
           "items": [
-            { "status": "Ran", "kicker": "01.4", "title": "Follow-Up Chaser", "text": "Finds unanswered asks. Drafts the nudge. Never sends." },
-            { "status": "Ran", "kicker": "01.5", "title": "Weekly Status Watcher", "text": "Red / amber / green from the latest G703." },
-            { "status": "Delivered", "kicker": "02.2", "title": "Budget Gap Register", "text": "Every budget line: carried, partial, or missing." },
-            { "status": "Built", "kicker": "02.4", "title": "Schedule Library", "text": "631 past schedules. Durations from real jobs." },
-            { "status": "Built", "kicker": "02.6", "title": "T&M Ticket Reviewer", "text": "Reads handwritten tickets. Never guesses a number." },
-            { "status": "Ran", "kicker": "03.1", "title": "Minutes Agent", "text": "OAC minutes on four live jobs. Action items carried forward." },
-            { "status": "Used", "kicker": "03.2", "title": "Daily Intake", "text": "Dictated notes → daily log + look-ahead." },
-            { "status": "Used", "kicker": "03.3", "title": "Closeout Tracker", "text": "46 items. One linked owner binder." }
+            {
+              "status": "Ran",
+              "kicker": "01.4",
+              "title": "Follow-Up Chaser",
+              "text": "Finds unanswered asks. Drafts the nudge. Never sends."
+            },
+            {
+              "status": "Ran",
+              "kicker": "01.5",
+              "title": "Weekly Status Watcher",
+              "text": "Red / amber / green from the latest G703."
+            },
+            {
+              "status": "Delivered",
+              "kicker": "02.2",
+              "title": "Budget Gap Register",
+              "text": "Every budget line: carried, partial, or missing."
+            },
+            {
+              "status": "Built",
+              "kicker": "02.4",
+              "title": "Schedule Library",
+              "text": "631 past schedules. Durations from real jobs."
+            },
+            {
+              "status": "Built",
+              "kicker": "02.6",
+              "title": "T&M Ticket Reviewer",
+              "text": "Reads handwritten tickets. Never guesses a number."
+            },
+            {
+              "status": "Ran",
+              "kicker": "03.1",
+              "title": "Minutes Agent",
+              "text": "OAC minutes on four live jobs. Action items carried forward."
+            },
+            {
+              "status": "Used",
+              "kicker": "03.2",
+              "title": "Daily Intake",
+              "text": "Dictated notes → daily log + look-ahead."
+            },
+            {
+              "status": "Used",
+              "kicker": "03.3",
+              "title": "Closeout Tracker",
+              "text": "46 items. One linked owner binder."
+            }
           ]
         },
         {
@@ -198,16 +710,48 @@
           "title": "Selected projects.",
           "lead": "",
           "items": [
-            { "kicker": "$15M · Bristol, CT", "title": "24/7 broadcast facility", "text": "15 air handlers replaced, live." },
-            { "kicker": "$8M+ · New Haven, CT", "title": "Occupied residential", "text": "Grant compliance. Delivered on date." },
-            { "kicker": "$10M · Farmington, CT", "title": "Secure fit-out", "text": "Escorted access. Controlled documents." },
-            { "kicker": "$6.0M · Middletown, CT", "title": "Design-build tech HQ", "text": "33,000 SF." },
-            { "kicker": "$5.0M · Boston, MA", "title": "Office fit-out", "text": "Run remotely from Connecticut." },
-            { "kicker": "$1.1M · Westbrook, CT", "title": "Clean room", "text": "Controlled environment." }
+            {
+              "kicker": "$15M · Bristol, CT",
+              "title": "24/7 broadcast facility",
+              "text": "15 air handlers replaced, live."
+            },
+            {
+              "kicker": "$8M+ · New Haven, CT",
+              "title": "Occupied residential",
+              "text": "Grant compliance. Delivered on date."
+            },
+            {
+              "kicker": "$10M · Farmington, CT",
+              "title": "Secure fit-out",
+              "text": "Escorted access. Controlled documents."
+            },
+            {
+              "kicker": "$6.0M · Middletown, CT",
+              "title": "Design-build tech HQ",
+              "text": "33,000 SF."
+            },
+            {
+              "kicker": "$5.0M · Boston, MA",
+              "title": "Office fit-out",
+              "text": "Run remotely from Connecticut."
+            },
+            {
+              "kicker": "$1.1M · Westbrook, CT",
+              "title": "Clean room",
+              "text": "Controlled environment."
+            }
           ],
           "buttons": [
-            { "label": "Full project record", "href": "index.html#downloads", "style": "primary" },
-            { "label": "Free skills", "href": "skills.html", "style": "ghost" }
+            {
+              "label": "Full project record",
+              "href": "index.html#downloads",
+              "style": "primary"
+            },
+            {
+              "label": "Free skills",
+              "href": "skills.html",
+              "style": "ghost"
+            }
           ]
         }
       ]
@@ -237,14 +781,34 @@
           "title": "Development status.",
           "lead": "Built in the open. Features may change.",
           "items": [
-            { "status": "done", "label": "Concept" },
-            { "status": "done", "label": "Planner prototype" },
-            { "status": "now", "label": "Field pilot" },
-            { "status": "next", "label": "Public beta" }
+            {
+              "status": "done",
+              "label": "Concept"
+            },
+            {
+              "status": "done",
+              "label": "Planner prototype"
+            },
+            {
+              "status": "now",
+              "label": "Field pilot"
+            },
+            {
+              "status": "next",
+              "label": "Public beta"
+            }
           ],
           "buttons": [
-            { "label": "Join the beta list", "href": "mailto:lukedigitaldirt@gmail.com?subject=SiteLogix%20beta%20list", "style": "primary" },
-            { "label": "See other systems", "href": "work.html", "style": "ghost" }
+            {
+              "label": "Join the beta list",
+              "href": "mailto:lukedigitaldirt@gmail.com?subject=SiteLogix%20beta%20list",
+              "style": "primary"
+            },
+            {
+              "label": "See other systems",
+              "href": "work.html",
+              "style": "ghost"
+            }
           ]
         }
       ]
@@ -263,14 +827,64 @@
         },
         {
           "type": "skills",
-          "filters": ["Field", "Office", "Precon"],
+          "filters": [
+            "Field",
+            "Office",
+            "Precon"
+          ],
           "items": [
-            { "name": "RFI Intake", "tags": ["Office", "Field"], "text": "Field question in. Numbered RFI draft out.", "file": "skills/rfi-intake.zip" },
-            { "name": "Submittal Intake", "tags": ["Office", "Precon"], "text": "One naming rule. One register.", "file": "skills/submittal-intake.zip" },
-            { "name": "Meeting Minutes", "tags": ["Office"], "text": "Transcript to OAC minutes. Actions carried forward.", "file": "skills/meeting-minutes.zip" },
-            { "name": "Daily Report Intake", "tags": ["Field"], "text": "Dictated notes to a daily log and look-ahead.", "file": "skills/daily-report-intake.zip" },
-            { "name": "T&M Ticket Review", "tags": ["Field", "Office"], "text": "Approve, review, or reject. Never guesses a number.", "file": "skills/tm-ticket-review.zip" },
-            { "name": "Follow-Up Chaser", "tags": ["Office", "Precon"], "text": "Who hasn't answered. Drafts the nudge.", "file": "skills/follow-up-chaser.zip" }
+            {
+              "name": "RFI Intake",
+              "tags": [
+                "Office",
+                "Field"
+              ],
+              "text": "Field question in. Numbered RFI draft out.",
+              "file": "skills/rfi-intake.zip"
+            },
+            {
+              "name": "Submittal Intake",
+              "tags": [
+                "Office",
+                "Precon"
+              ],
+              "text": "One naming rule. One register.",
+              "file": "skills/submittal-intake.zip"
+            },
+            {
+              "name": "Meeting Minutes",
+              "tags": [
+                "Office"
+              ],
+              "text": "Transcript to OAC minutes. Actions carried forward.",
+              "file": "skills/meeting-minutes.zip"
+            },
+            {
+              "name": "Daily Report Intake",
+              "tags": [
+                "Field"
+              ],
+              "text": "Dictated notes to a daily log and look-ahead.",
+              "file": "skills/daily-report-intake.zip"
+            },
+            {
+              "name": "T&M Ticket Review",
+              "tags": [
+                "Field",
+                "Office"
+              ],
+              "text": "Approve, review, or reject. Never guesses a number.",
+              "file": "skills/tm-ticket-review.zip"
+            },
+            {
+              "name": "Follow-Up Chaser",
+              "tags": [
+                "Office",
+                "Precon"
+              ],
+              "text": "Who hasn't answered. Drafts the nudge.",
+              "file": "skills/follow-up-chaser.zip"
+            }
           ]
         },
         {
@@ -279,9 +893,18 @@
           "title": "How to install.",
           "lead": "",
           "items": [
-            { "title": "Download", "text": "Grab the .zip." },
-            { "title": "Upload", "text": "Claude → Settings → Capabilities → Skills → Upload." },
-            { "title": "Ask", "text": "\"Write an RFI from this note.\" Claude picks it up." }
+            {
+              "title": "Download",
+              "text": "Grab the .zip."
+            },
+            {
+              "title": "Upload",
+              "text": "Claude → Settings → Capabilities → Skills → Upload."
+            },
+            {
+              "title": "Ask",
+              "text": "\"Write an RFI from this note.\" Claude picks it up."
+            }
           ],
           "note": "Drafts only, human in the loop. Provided as-is, free for your own team's use."
         }
@@ -298,7 +921,14 @@
           "eyebrow": "Research incubator",
           "title": "Digital Dirt — Project Systems.",
           "lead": "An article series. Revised and reissued here, by date.",
-          "tags": ["Projections", "Forecasting", "Conclusions", "Lessons learned", "Best practices", "AI skills"]
+          "tags": [
+            "Projections",
+            "Forecasting",
+            "Conclusions",
+            "Lessons learned",
+            "Best practices",
+            "AI skills"
+          ]
         },
         {
           "type": "issues",
@@ -308,7 +938,11 @@
           "empty": "Issue 01 is being revised for reissue. Read the originals on LinkedIn.",
           "items": [],
           "buttons": [
-            { "label": "All articles on LinkedIn →", "href": "https://www.linkedin.com/in/digitaldirt/recent-activity/articles/", "style": "ghost" }
+            {
+              "label": "All articles on LinkedIn →",
+              "href": "https://www.linkedin.com/in/digitaldirt/recent-activity/articles/",
+              "style": "ghost"
+            }
           ]
         }
       ]
@@ -325,7 +959,11 @@
           "title": "Talk through your project.",
           "lead": "Send the schedule, the logistics problem or the growth question. Email is the fastest way to reach me.",
           "buttons": [
-            { "label": "Email Luke", "href": "mailto:lukedigitaldirt@gmail.com?subject=Project%20enquiry", "style": "primary" }
+            {
+              "label": "Email Luke",
+              "href": "mailto:lukedigitaldirt@gmail.com?subject=Project%20enquiry",
+              "style": "primary"
+            }
           ]
         },
         {
@@ -335,7 +973,11 @@
           "lead": "",
           "body": "Luke D'Amato runs Scope Hound LLC from Connecticut. Since 2021 he has built and run 22 project systems on live construction jobs, across 34 project records and more than $71M of contract value.\n\nThe systems cover field capture, information pipelines and project logistics. A person reviews every output before it is recorded.",
           "buttons": [
-            { "label": "Download the project record", "href": "index.html#downloads", "style": "ghost" }
+            {
+              "label": "Download the project record",
+              "href": "index.html#downloads",
+              "style": "ghost"
+            }
           ]
         }
       ]

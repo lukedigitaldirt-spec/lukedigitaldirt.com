@@ -34,6 +34,9 @@ function head(s){
 }
 function cols(s,n){return'c'+Math.min(4,Math.max(1,+s.columns||Math.min(3,n||3)));}
 function slug(s){return String(s||'').toLowerCase().trim();}
+// calendar dates as UTC midnight stamps, so a schedule date never shifts with the viewer's time zone
+function dayStamp(iso){var p=String(iso||'').split('-');return Date.UTC(+p[0],(+p[1]||1)-1,+p[2]||1);}
+function shortDate(iso){return new Date(dayStamp(iso)).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});}
 
 /* ── section renderers ── */
 var R={
@@ -98,6 +101,52 @@ var R={
       '<div class="vid-frame scrub-frame"><video src="'+src(s.src)+'"'+(s.poster?' poster="'+src(s.poster)+'"':'')+
       ' muted playsinline preload="auto" aria-label="'+esc(s.label)+'"></video>'+(s.badge?'<div class="badge">'+esc(s.badge)+'</div>':'')+
       '<div class="scrub-bar" aria-hidden="true"><span></span></div></div>'+
+      '</div></div></section>';
+  },
+  // full-bleed film hero: the film holds the first screens and its playhead follows the scroll
+  'film-hero':function(s){
+    return'<section class="film-hero" data-scrub><div class="film-sticky">'+
+      '<video class="film-video" src="'+src(s.src)+'"'+(s.poster?' poster="'+src(s.poster)+'"':'')+' muted playsinline preload="auto" aria-label="'+esc(s.label)+'"></video>'+
+      '<div class="film-shade" aria-hidden="true"></div>'+
+      '<div class="wrap film-copy">'+(s.eyebrow?'<div class="eyebrow">'+esc(s.eyebrow)+'</div>':'')+'<h1 class="display">'+md(s.title)+'</h1>'+
+      (s.lead?'<p class="lead">'+md(s.lead)+'</p>':'')+btns(s.buttons)+'</div>'+
+      (s.badge?'<div class="badge film-badge">'+esc(s.badge)+'</div>':'')+
+      '<div class="scrub-bar film-bar" aria-hidden="true"><span></span></div></div></section>';
+  },
+  // pinned chapters: the build's sequences on one schedule; the playhead and the install chain follow the scroll
+  chapters:function(s){
+    var items=s.items||[],a0=dayStamp(s.axisStart||'2025-07-28'),a1=dayStamp(s.axisEnd||'2025-11-28'),span=a1-a0;
+    function pc(iso){return (Math.max(0,Math.min(span,dayStamp(iso)-a0))/span*100).toFixed(3);}
+    var months=[],m=new Date(a0);m=Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+1,1);
+    for(;m<a1;){months.push(m);var dm=new Date(m);m=Date.UTC(dm.getUTCFullYear(),dm.getUTCMonth()+1,1);}
+    var axis=months.map(function(t){var p=(t-a0)/span*100;
+      return'<span class="ch-month" style="left:calc(var(--lane) + 12px + (100% - var(--lane) - 12px) * '+(p/100).toFixed(4)+')">'+esc(new Date(t).toLocaleDateString('en-US',{month:'short',timeZone:'UTC'}))+'</span>';}).join('');
+    var lanes=items.map(function(c,k){
+      var l=pc(c.start),w=(pc(c.finish)-l).toFixed(3);
+      var ins=(c.chain||[]).filter(function(x){return x.ins;}).map(function(x){return'<i class="ch-ins" data-date="'+dayStamp(x.date)+'" style="left:'+pc(x.date)+'%"></i>';}).join('');
+      return'<div class="ch-lane" data-lane="'+k+'" style="--c:'+esc(c.color)+'"><span class="ch-lane-name">'+esc(c.name)+'</span><div class="ch-track">'+
+        '<span class="ch-bar" style="left:'+l+'%;width:'+w+'%"></span>'+
+        '<span class="ch-fill" data-start="'+dayStamp(c.start)+'" data-finish="'+dayStamp(c.finish)+'" style="left:'+l+'%;background:'+esc(c.color)+'"></span>'+ins+'</div></div>';
+    }).join('');
+    var panels=items.map(function(c,k){
+      var chain=(c.chain||[]).map(function(x){
+        return'<li data-date="'+dayStamp(x.date)+'"'+(x.ins?' class="ins"':'')+'><span class="d">'+esc(shortDate(x.date))+'</span><span>'+md(x.label)+'</span></li>';}).join('');
+      return'<article class="ch-panel" data-panel="'+k+'" data-name="'+esc(c.title||c.name)+'">'+
+        '<div class="ch-kicker"><i style="background:'+esc(c.color)+'"></i>Sequence '+(k+1)+' of '+items.length+'</div>'+
+        '<h3 class="display">'+esc(c.title||c.name)+'</h3>'+
+        '<p class="ch-meta">'+esc(shortDate(c.start))+' – '+esc(shortDate(c.finish))+', 2025'+(c.days?' · '+esc(c.days)+' work days':'')+'</p>'+
+        (c.text?'<p>'+md(c.text)+'</p>':'')+
+        '<ol class="chain">'+chain+'</ol></article>';
+    }).join('');
+    return'<section class="chapters" data-chapters data-axis-start="'+esc(s.axisStart||'2025-07-28')+'" data-axis-end="'+esc(s.axisEnd||'2025-11-28')+'" style="--n:'+Math.max(1,items.length)+'" aria-label="'+esc(s.title||'Build sequence')+'"><div class="ch-sticky"><div class="wrap ch-grid">'+
+      '<div class="ch-main">'+(s.eyebrow?'<div class="eyebrow">'+esc(s.eyebrow)+'</div>':'')+
+      (s.title?'<h2 class="display">'+md(s.title)+'</h2>':'')+(s.lead?'<p class="lead">'+md(s.lead)+'</p>':'')+
+      '<div class="ch-timeline" style="--lane:150px">'+
+        '<div class="ch-axis" aria-hidden="true">'+axis+'</div>'+
+        lanes+
+        '<span class="ch-playhead" aria-hidden="true"></span></div>'+
+      '<p class="ch-clock" aria-live="polite">'+esc(s.note||'Planned dates')+'</p></div>'+
+      '<div class="ch-side">'+panels+'</div>'+
       '</div></div></section>';
   },
   roadmap:function(s){
@@ -202,6 +251,50 @@ function initScrub(){
   window.addEventListener('scroll',scrubOnScroll,{passive:true});window.addEventListener('resize',scrubOnScroll);scrubOnScroll();
 }
 
+/* ── pinned chapters (GSAP ScrollTrigger) ── */
+// Desktop with motion only. Elsewhere the section stays a plain stacked list with every step shown.
+var chapterCtx=null;
+function initChapters(){
+  if(chapterCtx){chapterCtx.revert();chapterCtx=null;}
+  var secs=app.querySelectorAll('[data-chapters]');
+  if(!secs.length||!window.gsap||!window.ScrollTrigger)return;
+  if(matchMedia('(max-width: 760px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  chapterCtx=gsap.context(function(){
+    secs.forEach(function(sec){
+      sec.classList.add('is-scrub');
+      var a0=dayStamp(sec.dataset.axisStart),a1=dayStamp(sec.dataset.axisEnd),span=a1-a0;
+      var n=sec.querySelectorAll('.ch-panel').length;
+      var panels=[].slice.call(sec.querySelectorAll('.ch-panel'));
+      var lanes=[].slice.call(sec.querySelectorAll('.ch-lane'));
+      var fills=[].slice.call(sec.querySelectorAll('.ch-fill'));
+      var steps=[].slice.call(sec.querySelectorAll('.chain li'));
+      var marks=[].slice.call(sec.querySelectorAll('.ch-ins'));
+      var clock=sec.querySelector('.ch-clock'),last=-1;
+      function paint(p){
+        var cur=a0+p*span;
+        sec.style.setProperty('--p',p.toFixed(4));
+        fills.forEach(function(f){
+          var s=+f.dataset.start,e=+f.dataset.finish,c=Math.min(Math.max(cur,s),e);
+          f.style.width=((c-s)/span*100).toFixed(3)+'%';
+        });
+        steps.forEach(function(li){li.classList.toggle('done',+li.dataset.date<=cur);});
+        marks.forEach(function(m){m.classList.toggle('done',+m.dataset.date<=cur);});
+        var k=Math.min(n-1,Math.floor(p*n));
+        if(k!==last){
+          last=k;
+          panels.forEach(function(el,i){el.classList.toggle('on',i===k);});
+          lanes.forEach(function(el,i){el.classList.toggle('on',i===k);});
+        }
+        if(clock)clock.textContent='Planned '+new Date(cur).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})+' · '+(panels[k]?panels[k].dataset.name:'');
+      }
+      ScrollTrigger.create({trigger:sec,start:'top top',end:'bottom bottom',
+        onUpdate:function(self){paint(self.progress);},
+        onRefresh:function(self){paint(self.progress);}});
+    });
+  },app);
+}
+
 /* ── mount ── */
 function mount(data){
   var page=(data.pages||{})[PAGE];
@@ -217,6 +310,7 @@ function mount(data){
   if(window.CardAnims)CardAnims.init(app);
   if(window.Witness)app.querySelectorAll('[data-witness]').forEach(Witness.init);
   initScrub();
+  initChapters();
 
   // reveal on scroll
   if(io)io.disconnect();
@@ -226,12 +320,13 @@ function mount(data){
 
   // floating objects: restart only when the background settings or hero mode change
   var first=(page.sections||[]).filter(function(s){return!s.hidden;})[0],hero=!!(first&&first.type==='hero'&&first.full);
+  var filmHero=!!(first&&first.type==='film-hero');
   var key=JSON.stringify(site.background||{})+hero;
   if(key!==driftKey){if(drift)drift.stop();driftKey=key;drift=Drift.start(bg,site.background,{hero:hero});}
   else if(drift)drift.recolor();
 
-  // dark-to-light intro on the landing hero
-  if(hero&&firstRender&&!PREVIEW&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  // dark-to-light intro on the landing hero (text or film)
+  if((hero||filmHero)&&firstRender&&!PREVIEW&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     var v=document.createElement('div');v.className='intro-veil';document.body.appendChild(v);
     requestAnimationFrame(function(){requestAnimationFrame(function(){v.classList.add('gone');});});
     setTimeout(function(){v.remove();},3000);

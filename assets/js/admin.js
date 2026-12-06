@@ -29,6 +29,8 @@ function withHead(f){return Object.assign({},HEAD,f);}
 var TYPES={
   hero:{name:'Hero',fields:{full:'bool',eyebrow:'text',title:'textarea',lead:'textarea',buttons:{list:BTN},tags:{list:'text'},hint:'text',figure:{src:'image',alt:'text',caption:'text'}}},
   stats:{name:'Stats bar',fields:{items:{list:{value:'text',label:'text'}}}},
+  'film-hero':{name:'Film hero (full-bleed, scroll-scrubbed)',fields:{eyebrow:'text',title:'textarea',lead:'textarea',buttons:{list:BTN},badge:'text',src:'text',poster:'image',label:'text'}},
+  chapters:{name:'Pinned chapters (build sequence)',fields:withHead({axisStart:'text',axisEnd:'text',note:'text',items:{list:{name:'text',title:'text',color:'text',start:'date',finish:'date',days:'number',text:'textarea',chain:{list:{date:'date',label:'text',ins:'bool'}}}}})},
   cards:{name:'Cards',fields:withHead({flip:'bool',columns:'number',items:{list:{status:'text',shape:'shape',kicker:'text',title:'text',text:'textarea',href:'url',linkLabel:'text',anim:{sel:['','radar','agents','records']},caption:'text'}},buttons:{list:BTN}})},
   kit:{name:'Tool illustrations',fields:withHead({items:{list:{shape:'shape',label:'text',text:'textarea'}}})},
   witness:{name:'Witness gate',fields:withHead({})},
@@ -46,6 +48,8 @@ var COMMON={id:'text',hidden:'bool'};
 var STARTERS={
   hero:{eyebrow:'Eyebrow',title:'New page.',lead:'One line on what this page is for.'},
   stats:{items:[{value:'00',label:'Label'}]},
+  'film-hero':{eyebrow:'Eyebrow',title:'New film.',lead:'',src:'',label:''},
+  chapters:{title:'Section title.',items:[]},
   cards:{title:'Section title.',items:[{kicker:'Kicker',title:'Card title',text:'One line.'}]},
   kit:{title:'Tools.',items:[{shape:'lidar',label:'LiDAR scanner',text:''}]},
   witness:{eyebrow:'Sign off',title:'Human in the loop.'},

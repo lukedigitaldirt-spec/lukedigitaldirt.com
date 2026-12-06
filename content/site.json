@@ -11,27 +11,27 @@
     "nav": [
       {
         "label": "Home",
-        "href": "index.html"
+        "href": "#top"
       },
       {
         "label": "Work",
-        "href": "work.html"
+        "href": "#work"
       },
       {
         "label": "SiteLogix",
-        "href": "sitelogix.html"
+        "href": "#sitelogix"
       },
       {
         "label": "Free Skills",
-        "href": "skills.html"
+        "href": "#skills"
       },
       {
         "label": "Research",
-        "href": "research.html"
+        "href": "#research"
       },
       {
         "label": "Contact",
-        "href": "contact.html"
+        "href": "#contact"
       }
     ],
     "ticker": {
@@ -96,6 +96,10 @@
       "brightness": 0.42,
       "glow": "#39ff88",
       "pageOpacity": 0.22
+    },
+    "film": {
+      "src": "assets/media/4d-build-out-720p.mp4",
+      "poster": "assets/media/4d-build-out-poster.jpg"
     }
   },
   "pages": {
@@ -125,7 +129,8 @@
           "badge": "4D build-out · 2026",
           "src": "assets/media/4d-build-out-720p.mp4",
           "poster": "assets/media/4d-build-out-poster.jpg",
-          "label": "4D phased build-out of a 15th-floor corporate office fit-out, run through its schedule as the page scrolls"
+          "label": "4D phased build-out of a 15th-floor corporate office fit-out, run through its schedule as the page scrolls",
+          "id": "top"
         },
         {
           "type": "stats",
@@ -574,54 +579,8 @@
           ]
         },
         {
-          "type": "vault",
-          "id": "downloads",
-          "eyebrow": "Credentials",
-          "title": "Résumés and project record.",
-          "lead": "Luke D'Amato, founder. Each file needs a password.",
-          "requestLabel": "Request it.",
-          "requestHref": "mailto:lukedigitaldirt@gmail.com?subject=Download%20password%20request",
-          "items": [
-            {
-              "kind": "Résumé",
-              "title": "Project Technology",
-              "meta": "PDF · 2 pages",
-              "src": "assets/vault/resume-project-technology.bin",
-              "file": "LDamato_Resume_Project-Technology_2026-10.pdf"
-            },
-            {
-              "kind": "Résumé",
-              "title": "Estimating & Precon",
-              "meta": "PDF · 2 pages",
-              "src": "assets/vault/resume-precon.bin",
-              "file": "LDamato_Resume_Estimating-Precon_2026-10.pdf"
-            },
-            {
-              "kind": "Project record",
-              "title": "34 Projects · $71M+",
-              "meta": "PDF · 3 pages",
-              "src": "assets/vault/project-record.bin",
-              "file": "LDamato_Project-and-Estimating-Record_2026.pdf"
-            },
-            {
-              "kind": "Systems portfolio",
-              "title": "Radars & Pipelines",
-              "meta": "PDF · 2 pages",
-              "src": "assets/vault/systems-portfolio.bin",
-              "file": "LDamato_Systems-and-Radars-Portfolio_2026-10.pdf"
-            }
-          ]
-        }
-      ]
-    },
-    "work": {
-      "file": "work.html",
-      "title": "Work — Scope Hound LLC",
-      "description": "Systems built on live construction jobs: what each one watches, and what it did.",
-      "banner": "",
-      "sections": [
-        {
-          "type": "hero",
+          "type": "chapter",
+          "id": "work",
           "eyebrow": "Work",
           "title": "Systems built on live jobs.",
           "lead": "What each one watches, and what it did."
@@ -753,18 +712,11 @@
               "style": "ghost"
             }
           ]
-        }
-      ]
-    },
-    "sitelogix": {
-      "file": "sitelogix.html",
-      "title": "SiteLogix — Demo · Scope Hound LLC",
-      "description": "SiteLogix: site logistics planning by phase. Preview build, in development.",
-      "banner": "Demo mode · In development · Not for field use",
-      "sections": [
+        },
         {
-          "type": "hero",
-          "eyebrow": "SiteLogix · Preview build",
+          "type": "chapter",
+          "id": "sitelogix",
+          "eyebrow": "SiteLogix",
           "title": "Site logistics planning, by phase.",
           "lead": "Crane, gates, laydown, and deliveries in one model."
         },
@@ -810,18 +762,11 @@
               "style": "ghost"
             }
           ]
-        }
-      ]
-    },
-    "skills": {
-      "file": "skills.html",
-      "title": "Free Claude Skills for Construction — Scope Hound LLC",
-      "description": "Free Claude Skills for construction teams: RFIs, submittals, minutes, daily reports, T&M tickets, follow-ups.",
-      "banner": "",
-      "sections": [
+        },
         {
-          "type": "hero",
-          "eyebrow": "Free tools · Claude Skills",
+          "type": "chapter",
+          "id": "skills",
+          "eyebrow": "Free Skills",
           "title": "Free Claude Skills for construction.",
           "lead": "Download, upload to Claude, use on your next job."
         },
@@ -907,28 +852,13 @@
             }
           ],
           "note": "Drafts only, human in the loop. Provided as-is, free for your own team's use."
-        }
-      ]
-    },
-    "research": {
-      "file": "research.html",
-      "title": "Digital Dirt — Project Systems · Research",
-      "description": "Digital Dirt — Project Systems: a research incubator and dated article series on construction systems.",
-      "banner": "",
-      "sections": [
+        },
         {
-          "type": "hero",
-          "eyebrow": "Research incubator",
+          "type": "chapter",
+          "id": "research",
+          "eyebrow": "Research",
           "title": "Digital Dirt — Project Systems.",
-          "lead": "An article series. Revised and reissued here, by date.",
-          "tags": [
-            "Projections",
-            "Forecasting",
-            "Conclusions",
-            "Lessons learned",
-            "Best practices",
-            "AI skills"
-          ]
+          "lead": "An article series. Revised and reissued here, by date."
         },
         {
           "type": "issues",
@@ -944,27 +874,13 @@
               "style": "ghost"
             }
           ]
-        }
-      ]
-    },
-    "contact": {
-      "file": "contact.html",
-      "title": "Contact — Scope Hound LLC",
-      "description": "Contact Luke D'Amato at Scope Hound LLC about project systems for an existing construction business.",
-      "banner": "",
-      "sections": [
+        },
         {
-          "type": "hero",
+          "type": "chapter",
+          "id": "contact",
           "eyebrow": "Contact",
           "title": "Talk through your project.",
-          "lead": "Send the schedule, the logistics problem or the growth question. Email is the fastest way to reach me.",
-          "buttons": [
-            {
-              "label": "Email Luke",
-              "href": "mailto:lukedigitaldirt@gmail.com?subject=Project%20enquiry",
-              "style": "primary"
-            }
-          ]
+          "lead": "Send the schedule, the logistics problem or the growth question. Email is the fastest way to reach me."
         },
         {
           "type": "text",
@@ -977,6 +893,45 @@
               "label": "Download the project record",
               "href": "index.html#downloads",
               "style": "ghost"
+            }
+          ]
+        },
+        {
+          "type": "vault",
+          "id": "downloads",
+          "eyebrow": "Credentials",
+          "title": "Résumés and project record.",
+          "lead": "Luke D'Amato, founder. Each file needs a password.",
+          "requestLabel": "Request it.",
+          "requestHref": "mailto:lukedigitaldirt@gmail.com?subject=Download%20password%20request",
+          "items": [
+            {
+              "kind": "Résumé",
+              "title": "Project Technology",
+              "meta": "PDF · 2 pages",
+              "src": "assets/vault/resume-project-technology.bin",
+              "file": "LDamato_Resume_Project-Technology_2026-10.pdf"
+            },
+            {
+              "kind": "Résumé",
+              "title": "Estimating & Precon",
+              "meta": "PDF · 2 pages",
+              "src": "assets/vault/resume-precon.bin",
+              "file": "LDamato_Resume_Estimating-Precon_2026-10.pdf"
+            },
+            {
+              "kind": "Project record",
+              "title": "34 Projects · $71M+",
+              "meta": "PDF · 3 pages",
+              "src": "assets/vault/project-record.bin",
+              "file": "LDamato_Project-and-Estimating-Record_2026.pdf"
+            },
+            {
+              "kind": "Systems portfolio",
+              "title": "Radars & Pipelines",
+              "meta": "PDF · 2 pages",
+              "src": "assets/vault/systems-portfolio.bin",
+              "file": "LDamato_Systems-and-Radars-Portfolio_2026-10.pdf"
             }
           ]
         }

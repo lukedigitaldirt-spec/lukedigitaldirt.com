@@ -103,15 +103,11 @@ var R={
       '<div class="scrub-bar" aria-hidden="true"><span></span></div></div>'+
       '</div></div></section>';
   },
-  // full-bleed film hero: the film holds the first screens and its playhead follows the scroll
+  // hero over the page-long film background: copy only, the film is behind it
   'film-hero':function(s){
-    return'<section class="film-hero" data-scrub><div class="film-sticky">'+
-      '<video class="film-video" src="'+src(s.src)+'"'+(s.poster?' poster="'+src(s.poster)+'"':'')+' muted playsinline preload="auto" aria-label="'+esc(s.label)+'"></video>'+
-      '<div class="film-shade" aria-hidden="true"></div>'+
-      '<div class="wrap film-copy">'+(s.eyebrow?'<div class="eyebrow">'+esc(s.eyebrow)+'</div>':'')+'<h1 class="display">'+md(s.title)+'</h1>'+
+    return'<section class="film-hero"><div class="wrap film-copy">'+(s.eyebrow?'<div class="eyebrow">'+esc(s.eyebrow)+'</div>':'')+'<h1 class="display">'+md(s.title)+'</h1>'+
       (s.lead?'<p class="lead">'+md(s.lead)+'</p>':'')+btns(s.buttons)+'</div>'+
-      (s.badge?'<div class="badge film-badge">'+esc(s.badge)+'</div>':'')+
-      '<div class="scrub-bar film-bar" aria-hidden="true"><span></span></div></div></section>';
+      (s.badge?'<div class="badge film-badge">'+esc(s.badge)+'</div>':'')+'</section>';
   },
   // pinned chapters: the build's sequences on one schedule; the playhead and the install chain follow the scroll
   chapters:function(s){
@@ -148,6 +144,11 @@ var R={
       '<p class="ch-clock" aria-live="polite">'+esc(s.note||'Planned dates')+'</p></div>'+
       '<div class="ch-side">'+panels+'</div>'+
       '</div></div></section>';
+  },
+  // chapter opener: one shared header for every part of the single-page story (the shell adds the id)
+  chapter:function(s){
+    return'<section class="chapter"><div class="wrap">'+(s.eyebrow?'<div class="eyebrow">'+esc(s.eyebrow)+'</div>':'')+
+      '<h2 class="display chapter-title">'+md(s.title)+'</h2>'+(s.lead?'<p class="lead chapter-lead">'+md(s.lead)+'</p>':'')+'</div></section>';
   },
   roadmap:function(s){
     var L={done:'✓ Done',now:'● Now',next:'○ Next'};
@@ -190,6 +191,11 @@ var R={
 /* ── page shell ── */
 function shell(data,page){
   var site=data.site||{},t=site.ticker||{},f=site.footer||{},out='';
+  // the 4D film behind every page (its poster shows under reduced motion)
+  if(site.film&&site.film.src){
+    out+='<div class="film-bg" aria-hidden="true"'+(site.film.poster?' style="background-image:url(&quot;'+src(site.film.poster)+'&quot;)"':'')+'><video src="'+src(site.film.src)+'"'+
+      (site.film.poster?' poster="'+src(site.film.poster)+'"':'')+' muted playsinline preload="auto"></video><div class="film-scrim"></div></div>';
+  }
   if(page.banner)out+='<div class="banner" role="note"><span class="pulse-dot"></span>'+esc(page.banner)+'</div>';
   if(t.show!==false&&(t.items||[]).length){
     var run='<span class="k">'+esc(t.label)+'</span>'+t.items.map(function(x){return'<span>'+esc(x)+'</span>';}).join('');
@@ -295,6 +301,49 @@ function initChapters(){
   },app);
 }
 
+/* ── page-long 4D film (GSAP ScrollTrigger) ── */
+// One film behind the whole page: its playhead follows the scroll from top to bottom, and the frame slowly pans.
+var filmCtx=null;
+function initFilm(){
+  if(filmCtx){filmCtx.revert();filmCtx=null;}
+  var bgEl=app.querySelector('.film-bg');
+  if(!bgEl||!window.gsap||!window.ScrollTrigger)return;
+  var v=bgEl.querySelector('video');
+  if(!v)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.remove();return;}
+  gsap.registerPlugin(ScrollTrigger);
+  filmCtx=gsap.context(function(){
+    v.pause();
+    var target=-1,state={p:0};
+    function seek(){
+      if(!v.duration||!isFinite(v.duration)||v.readyState<2)return;
+      var t=state.p*v.duration;
+      if(Math.abs(t-target)>0.03){target=t;v.currentTime=t;}
+    }
+    v.addEventListener('loadedmetadata',seek);
+    v.addEventListener('seeked',function(){target=v.currentTime;});
+    gsap.to(state,{p:1,ease:'none',onUpdate:seek,
+      scrollTrigger:{trigger:app,start:'top top',end:'bottom bottom',scrub:0.8}});
+    gsap.fromTo(bgEl.querySelector('video'),{scale:1.04,xPercent:0,yPercent:0},
+      {scale:1.14,xPercent:-3,yPercent:-2,ease:'none',
+       scrollTrigger:{trigger:app,start:'top top',end:'bottom bottom',scrub:0.8}});
+    seek();
+  },app);
+}
+
+/* ── nav: highlight the chapter in view ── */
+function initNavSpy(){
+  var links=[].slice.call(app.querySelectorAll('.nav-links a[href^="#"]'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    links.forEach(function(a){a.removeAttribute('aria-current');});
+    var a=map[e.target.id];if(a)a.setAttribute('aria-current','true');
+  });},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el);});
+}
+
 /* ── mount ── */
 function mount(data){
   var page=(data.pages||{})[PAGE];
@@ -311,6 +360,8 @@ function mount(data){
   if(window.Witness)app.querySelectorAll('[data-witness]').forEach(Witness.init);
   initScrub();
   initChapters();
+  initFilm();
+  initNavSpy();
 
   // reveal on scroll
   if(io)io.disconnect();
@@ -321,9 +372,15 @@ function mount(data){
   // floating objects: restart only when the background settings or hero mode change
   var first=(page.sections||[]).filter(function(s){return!s.hidden;})[0],hero=!!(first&&first.type==='hero'&&first.full);
   var filmHero=!!(first&&first.type==='film-hero');
-  var key=JSON.stringify(site.background||{})+hero;
-  if(key!==driftKey){if(drift)drift.stop();driftKey=key;drift=Drift.start(bg,site.background,{hero:hero});}
-  else if(drift)drift.recolor();
+  // with the page film behind, the floating objects stop; otherwise they run as before
+  var filmOn=!!app.querySelector('.film-bg');
+  document.body.classList.toggle('film-on',filmOn);
+  if(filmOn){if(drift){drift.stop();drift=null;driftKey='';}}
+  else{
+    var key=JSON.stringify(site.background||{})+hero;
+    if(key!==driftKey){if(drift)drift.stop();driftKey=key;drift=Drift.start(bg,site.background,{hero:hero});}
+    else if(drift)drift.recolor();
+  }
 
   // dark-to-light intro on the landing hero (text or film)
   if((hero||filmHero)&&firstRender&&!PREVIEW&&!matchMedia('(prefers-reduced-motion: reduce)').matches){

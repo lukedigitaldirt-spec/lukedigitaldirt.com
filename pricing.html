@@ -44,6 +44,8 @@
 /* a phone: the three prices, their button and the picture hold one screen */
 #prices .rows__value { white-space: nowrap; max-width: none; }
 @media (max-width: 639px) { .shot { --ratio: 48%; } #prices .rows > li { padding-block: 10px; } }
+/* the rights line and the credits button sit together at the foot of every page */
+.footer__rights { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
@@ -58,6 +60,8 @@
       <div class="nav__item"><a class="nav__link" href="index.html#services">Scopes</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#story">How a model is built</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#fitout">Films</a></div>
+      <div class="nav__item"><a class="nav__link" href="model.html">3D model</a></div>
+      <div class="nav__item"><a class="nav__link" href="drones.html">Drone surveys</a></div>
       <div class="nav__item"><a class="nav__link" href="pricing.html" aria-current="page">Pricing</a></div>
     </nav>
     <div class="nav__actions">
@@ -118,13 +122,16 @@
           <a class="nav__logo" href="index.html"><img src="assets/img/logo-poster.jpg" srcset="assets/img/logo-poster-172.jpg 172w, assets/img/logo-poster.jpg 312w" sizes="86px" width="312" height="160" alt="ScopeHound" loading="lazy" decoding="async"></a>
           <p class="footer__lede">4D logistics models for contractors.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="index.html#services">Scopes of 4D model</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="index.html#drone">Drone surveys</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="index.html#services">Scopes of 4D model</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="drones.html">Drone surveys</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Films</h3><ul><li><a href="index.html#fitout">Office fit-out</a></li><li><a href="index.html#site">A site model in five phases</a></li><li><a href="index.html#planner">SiteLogix planner</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="index.html#story">How a model is built</a></li><li><a href="index.html#stack">Tools behind each model</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="index.html#story">How a model is built</a></li><li><a href="index.html#stack">Tools behind each model</a></li><li><a href="model.html">3D structural model</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="index.html#contact">Book a call</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 ScopeHound LLC</span>
+        <div class="footer__rights">
+          <span>&copy; 2026 Scope Hound LLC</span>
+          <a class="btn btn--secondary btn--sm" href="credits.html">Licensing credits</a>
+        </div>
       </div>
     </div>
   </div>

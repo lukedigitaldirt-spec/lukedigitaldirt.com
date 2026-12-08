@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Licensing credits: ScopeHound</title>
+<meta name="description" content="Sources, licences and credits for the material used on the ScopeHound site.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dfdedb">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+.nav__logo img { height: 44px; width: auto; mix-blend-mode: multiply; filter: brightness(1.07); }
+.footer .nav__logo { background: var(--p-bg); }
+/* the rights line and the credits button sit together at the foot of every page */
+.footer__rights { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+/* a page of text: the section grows with it instead of holding one screen */
+main > section.credits-page { height: auto; min-height: 100svh; }
+.credits { max-width: 68ch; }
+.credits h2 { margin-top: var(--s-9); }
+.credits h2:first-child { margin-top: 0; }
+.credits dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-3) var(--s-6); margin-top: var(--s-5); }
+.credits dt { color: var(--muted); }
+.credits dd { margin: 0; }
+.credits a { text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .credits dl { grid-template-columns: 1fr; gap: var(--s-1); } .credits dd { margin-bottom: var(--s-3); } }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+<!-- type: service | the credits sub-page: the same nav, palette and type; every third-party credit for the site lives here -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><img src="assets/img/logo-poster.jpg" srcset="assets/img/logo-poster-172.jpg 172w, assets/img/logo-poster.jpg 312w" sizes="86px" width="312" height="160" alt="ScopeHound"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="index.html#services">Scopes</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#story">How a model is built</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#fitout">Films</a></div>
+      <div class="nav__item"><a class="nav__link" href="model.html">3D model</a></div>
+      <div class="nav__item"><a class="nav__link" href="drones.html">Drone surveys</a></div>
+      <div class="nav__item"><a class="nav__link" href="pricing.html">Pricing</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="index.html#contact">Book a call</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section credits-page" aria-labelledby="credits-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="credits-h">Licensing credits</h1>
+        <p class="t-lead">Our films, stills and logo are ScopeHound's own work. These are the sources and licences for everything else on the site.</p>
+      </div>
+
+      <div class="credits">
+        <h2 id="clinic">Medical-Dental Clinic structural model</h2>
+        <p>The 3D steel model of the Medical-Dental Clinic was built by ScopeHound from the redacted structural drawings in this data set:</p>
+        <dl>
+          <dt>Source</dt>
+          <dd>BSI (2020) &ldquo;Medical-Dental Test Files,&rdquo; buildingSMART International, <a href="https://github.com/buildingsmart-community/Community-Sample-Test-Files">github.com/buildingsmart-community/Community-Sample-Test-Files</a></dd>
+          <dt>Licence</dt>
+          <dd><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a></dd>
+          <dt>Changes made</dt>
+          <dd>We rebuilt the model from the 2011 redacted structural drawings. Footings, piers, steel columns, beams, joists and braces were taken off the drawing sheets and modelled by ScopeHound. It is not the engineer's original model file. Open-web joists are drawn as simplified solid shapes. The model is a demonstration and is not for construction.</dd>
+        </dl>
+
+        <h2 id="software">Software</h2>
+        <dl>
+          <dt>three.js</dt>
+          <dd>Draws the 3D model in your browser. Copyright &copy; 2010&ndash;2026 three.js authors, <a href="assets/vendor/three/LICENSE">MIT License</a>. <a href="https://threejs.org">threejs.org</a></dd>
+        </dl>
+
+        <h2 id="type">Type</h2>
+        <dl>
+          <dt>Host Grotesk</dt>
+          <dd>By Element Type, Doğukan Karapınar and İbrahim Kaçtıoğlu. Copyright 2023 The Host Grotesk Project Authors, <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>. Served by Google Fonts.</dd>
+        </dl>
+
+        <h2 id="marks">Trademarks</h2>
+        <p>Product names and logos shown on this site are trademarks of their owners.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html"><img src="assets/img/logo-poster.jpg" srcset="assets/img/logo-poster-172.jpg 172w, assets/img/logo-poster.jpg 312w" sizes="86px" width="312" height="160" alt="ScopeHound" loading="lazy" decoding="async"></a>
+          <p class="footer__lede">4D logistics models for contractors.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="index.html#services">Scopes of 4D model</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="drones.html">Drone surveys</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Films</h3><ul><li><a href="index.html#fitout">Office fit-out</a></li><li><a href="index.html#site">A site model in five phases</a></li><li><a href="index.html#planner">SiteLogix planner</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="index.html#story">How a model is built</a></li><li><a href="index.html#stack">Tools behind each model</a></li><li><a href="model.html">3D structural model</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="index.html#contact">Book a call</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <div class="footer__rights">
+          <span>&copy; 2026 Scope Hound LLC</span>
+          <a class="btn btn--secondary btn--sm" href="credits.html" aria-current="page">Licensing credits</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

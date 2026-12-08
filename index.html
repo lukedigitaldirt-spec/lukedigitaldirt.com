@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ScopeHound: 4D logistics models for contractors</title>
-<meta name="description" content="ScopeHound codes a 4D logistics model of your construction site and links it to the schedule you already run. One model per project, from $2,000.">
+<meta name="description" content="ScopeHound codes a 4D logistics model of your construction site and links it to the schedule you already run. Three scopes of model, from $2,000.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ScopeHound: 4D logistics models for contractors">
-<meta property="og:description" content="A 4D model of your site, linked to the schedule you already run. One model per project, from $2,000.">
+<meta property="og:description" content="A 4D model of your site, linked to the schedule you already run. Three scopes of model, from $2,000.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="share.jpg">
@@ -107,6 +107,8 @@
   #story:not(.is-live) .mo-pc__step .mo-pc__visual { grid-column: 1; grid-row: 3; position: relative; align-self: stretch; min-height: 96px; margin: var(--s-3) 0 0; }
   #story:not(.is-live) .mo-pc__visual > img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; }
 }
+/* the rights line and the credits button sit together at the foot of every page */
+.footer__rights { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
 </style>
 </head>
 <body>
@@ -121,6 +123,8 @@
       <div class="nav__item"><a class="nav__link" href="#services">Scopes</a></div>
       <div class="nav__item"><a class="nav__link" href="#story">How a model is built</a></div>
       <div class="nav__item"><a class="nav__link" href="#fitout">Films</a></div>
+      <div class="nav__item"><a class="nav__link" href="model.html">3D model</a></div>
+      <div class="nav__item"><a class="nav__link" href="drones.html">Drone surveys</a></div>
       <div class="nav__item"><a class="nav__link" href="pricing.html">Pricing</a></div>
     </nav>
     <div class="nav__actions">
@@ -141,7 +145,7 @@
         <div class="hero__over">
           <div>
             <h1 id="hero-h">4D logistics models for contractors</h1>
-            <p class="hero__lead">We code a 4D model of your site and link it to the schedule you already run. One model per project, from $2,000.</p>
+            <p class="hero__lead">We code a 4D model of your site and link it to the schedule you already run. Three scopes of model, from $2,000.</p>
             <div class="btn-row"><a class="btn btn--primary" href="#contact">Book a call</a></div>
           </div>
           <button class="ly-play" type="button" data-film="assets/video/tower-4d.mp4">
@@ -211,7 +215,7 @@
       <div class="grid">
         <div class="section-head span-6">
           <h2 id="fitout-h">Office fit-out, 15th floor</h2>
-          <p>One floor of a Boston high-rise, built from its own schedule dates.</p>
+          <p>25,000 sq ft of commercial space on the 15th floor of a Boston high-rise, built out while the rest of the building stayed occupied. Modelled from its own schedule dates.</p>
         </div>
         <dl class="stats span-6">
           <div><dt>Schedule lines</dt><dd class="t-stat">291</dd></div>
@@ -253,27 +257,6 @@
     </div>
   </section>
 
-  <section class="section" id="stack" aria-labelledby="stack-h" style="--h: 1">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="stack-h">Tools behind each model</h2>
-          <p>Two skills we wrote ourselves, and four programs.</p>
-        </div>
-        <ul class="rows">
-          <li><span class="rows__name">Site Logistics Planner</span><span class="rows__value">Our skill</span></li>
-          <li><span class="rows__name">Sequencer</span><span class="rows__value">Our skill</span></li>
-          <li><span class="rows__name">Shapr3D</span><span class="rows__value">CAD modelling</span></li>
-          <li><span class="rows__name">Blender</span><span class="rows__value">3D rendering</span></li>
-          <li><span class="rows__name">Tumult Hype</span><span class="rows__value">Animation</span></li>
-          <li><span class="rows__name">GitHub</span><span class="rows__value">Version control</span></li>
-        </ul>
-      </div>
-      <!-- the page's one diagram, held still (a service page) -->
-      <div class="panel stack-dg span-6 start-7"><div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "ground": "none", "motion": {"pulse": "none"}, "alt": "Two skills of our own, Site Logistics Planner and Sequencer, and four programs, Shapr3D, Blender, Tumult Hype and GitHub, feed one 4D model.", "sources": [{"label": "Site Logistics Planner", "icon": "ui:map"}, {"label": "Sequencer", "icon": "ui:chart-gantt"}, {"label": "Shapr3D", "icon": "ui:box"}, {"label": "Blender", "icon": "blender"}, {"label": "Tumult Hype", "icon": "ui:clapperboard"}, {"label": "GitHub", "icon": "github"}], "target": {"label": "4D model"}}</script></div></div>
-    </div>
-  </section>
-
   <!-- CLIENT FILES planner films: assets/video/planner.mp4 (1610x600, 4:46), assets/video/planner-precon.mp4 (2:18) and
        assets/video/planner-superstructure.mp4 (1:07), with their posters in assets/img -->
   <section class="section g2" id="planner" aria-labelledby="planner-h">
@@ -298,24 +281,24 @@
     </div>
   </section>
 
-  <!-- CLIENT FILE drone: assets/img/still-aerial.jpg is a stand-in (a frame of the SiteLogix film, the site seen from above);
-       the client swaps it for their own drone footage or survey picture and adds detail to the rows -->
-  <section class="section" id="drone" aria-labelledby="drone-h" style="--h: 1">
+  <section class="section" id="stack" aria-labelledby="stack-h" style="--h: 1">
     <div class="wrap grid grid--top">
       <div class="span-5">
         <div class="section-head">
-          <h2 id="drone-h">Drone surveys under FAA Part 107</h2>
-          <p>A commercial drone service for sites that need to measure what moved.</p>
+          <h2 id="stack-h">Tools behind each model</h2>
+          <p>Two skills we wrote ourselves, and four programs.</p>
         </div>
         <ul class="rows">
-          <li><span class="rows__name">Licence</span><p>FAA Part 107, for commercial flights of small unmanned aircraft.</p></li>
-          <li><span class="rows__name">Volumetric data</span><p>What a drone survey measures best.</p></li>
-          <li><span class="rows__name">Weekly surveys</span><p>Flown on the same flight path each week, so one survey compares with the last.</p></li>
+          <li><span class="rows__name">Site Logistics Planner</span><span class="rows__value">Our skill</span></li>
+          <li><span class="rows__name">Sequencer</span><span class="rows__value">Our skill</span></li>
+          <li><span class="rows__name">Shapr3D</span><span class="rows__value">CAD modelling</span></li>
+          <li><span class="rows__name">Blender</span><span class="rows__value">3D rendering</span></li>
+          <li><span class="rows__name">Tumult Hype</span><span class="rows__value">Animation</span></li>
+          <li><span class="rows__name">GitHub</span><span class="rows__value">Version control</span></li>
         </ul>
       </div>
-      <figure class="frame frame--photo frame--split aerial span-6 start-7">
-        <img class="frame__img" src="assets/img/still-aerial.jpg" srcset="assets/img/still-aerial-720.jpg 720w, assets/img/still-aerial.jpg 960w" sizes="(max-width: 1023px) 100vw, 60vw" width="960" height="767" alt="A finished site seen from above in the SiteLogix planner: the building, its lawns, the parking and service yards and the public street" loading="lazy" decoding="async">
-      </figure>
+      <!-- the page's one diagram, held still (a service page) -->
+      <div class="panel stack-dg span-6 start-7"><div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "ground": "none", "motion": {"pulse": "none"}, "alt": "Two skills of our own, Site Logistics Planner and Sequencer, and four programs, Shapr3D, Blender, Tumult Hype and GitHub, feed one 4D model.", "sources": [{"label": "Site Logistics Planner", "icon": "ui:map"}, {"label": "Sequencer", "icon": "ui:chart-gantt"}, {"label": "Shapr3D", "icon": "ui:box"}, {"label": "Blender", "icon": "blender"}, {"label": "Tumult Hype", "icon": "ui:clapperboard"}, {"label": "GitHub", "icon": "github"}], "target": {"label": "4D model"}}</script></div></div>
     </div>
   </section>
 
@@ -381,13 +364,16 @@
           <a class="nav__logo" href="#top"><img src="assets/img/logo-poster.jpg" srcset="assets/img/logo-poster-172.jpg 172w, assets/img/logo-poster.jpg 312w" sizes="86px" width="312" height="160" alt="ScopeHound" loading="lazy" decoding="async"></a>
           <p class="footer__lede">4D logistics models for contractors.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="#services">Scopes of 4D model</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="#drone">Drone surveys</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="#services">Scopes of 4D model</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="drones.html">Drone surveys</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Films</h3><ul><li><a href="#fitout">Office fit-out</a></li><li><a href="#site">A site model in five phases</a></li><li><a href="#planner">SiteLogix planner</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#story">How a model is built</a></li><li><a href="#stack">Tools behind each model</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#story">How a model is built</a></li><li><a href="#stack">Tools behind each model</a></li><li><a href="model.html">3D structural model</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="#contact">Book a call</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 ScopeHound LLC. Product names and logos are trademarks of their owners.</span>
+        <div class="footer__rights">
+          <span>&copy; 2026 Scope Hound LLC</span>
+          <a class="btn btn--secondary btn--sm" href="credits.html">Licensing credits</a>
+        </div>
       </div>
     </div>
   </div>

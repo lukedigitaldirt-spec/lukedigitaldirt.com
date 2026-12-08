@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drone site surveys: ScopeHound</title>
+<meta name="description" content="Drone site surveys for builds already under way: volumetric data, laydown areas and truck routes, and the survey points a BIM model is built from.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Drone site surveys: ScopeHound">
+<meta property="og:description" content="No existing model? We survey the site by drone and build the model from it.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="share.jpg">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dfdedb">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+.nav__logo img { height: 44px; width: auto; mix-blend-mode: multiply; filter: brightness(1.07); }
+/* the footer's logo link carries the page ground, so the logo's white paper blends into it */
+.footer .nav__logo { background: var(--p-bg); }
+/* the price list: each description runs under its name and price, across the row */
+#survey .rows > li > p { grid-column: 1 / -1; max-width: 60ch; }
+.shot { --ratio: 75%; }
+@media (max-width: 1023px) { .shot { --ratio: 48%; } }
+/* a phone: the three prices, their button and the picture hold one screen */
+#prices .rows__value { white-space: nowrap; max-width: none; }
+@media (max-width: 639px) { .shot { --ratio: 48%; } #prices .rows > li { padding-block: 10px; } }
+/* the rights line and the credits button sit together at the foot of every page */
+.footer__rights { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+<!-- type: service | the drone surveys sub-page: the same nav, palette and type; a split hero and one list -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html"><img src="assets/img/logo-poster.jpg" srcset="assets/img/logo-poster-172.jpg 172w, assets/img/logo-poster.jpg 312w" sizes="86px" width="312" height="160" alt="ScopeHound"></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="index.html#services">Scopes</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#story">How a model is built</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#fitout">Films</a></div>
+      <div class="nav__item"><a class="nav__link" href="model.html">3D model</a></div>
+      <div class="nav__item"><a class="nav__link" href="drones.html" aria-current="page">Drone surveys</a></div>
+      <div class="nav__item"><a class="nav__link" href="pricing.html">Pricing</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="index.html#contact">Book a call</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- CLIENT FILE drone: assets/img/still-aerial.jpg is a stand-in (a frame of the SiteLogix film, the site seen from above);
+       swap it for real drone footage or a survey picture when there is one -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">No existing model? No problem.</h1>
+        <p class="hero__lead">We survey your site by drone, including builds already under way, and the model starts from what is actually there.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="index.html#contact">Book a call</a></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/img/still-aerial.jpg" srcset="assets/img/still-aerial-720.jpg 720w, assets/img/still-aerial.jpg 960w" sizes="(max-width: 1023px) 100vw, 60vw" width="960" height="767" alt="A finished site seen from above in the SiteLogix planner: the building, its lawns, the parking and service yards and the public street" fetchpriority="high">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="survey" aria-labelledby="survey-h" style="--h: 1">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="survey-h">What a drone survey gives you</h2>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">A digital twin from survey points</span><p>Survey points placed on the structure are what the BIM model is generated from, so rendering of the digital twin starts from measured positions.</p></li>
+          <li><span class="rows__name">Volumetric data</span><p>Cut, fill and stockpile volumes, read from the air.</p></li>
+          <li><span class="rows__name">Laydown areas and routes</span><p>Where materials land and how trucks move through the site, mapped from above for the logistics plan.</p></li>
+          <li><span class="rows__name">Weekly surveys</span><p>Flown on the same flight path each week, so one survey compares with the last.</p></li>
+          <li><span class="rows__name">Licence</span><p>FAA Part 107, for commercial flights of small unmanned aircraft.</p></li>
+        </ul>
+        <div class="btn-row"><a class="btn btn--primary" href="index.html#contact">Book a call</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Start from the site as it stands</h2><p class="t-lead">Tell us the site and what you need measured.</p></div>
+        <a class="btn btn--primary" href="index.html#contact">Book a call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="assets/img/still-finished.jpg" srcset="assets/img/still-finished-720.jpg 720w, assets/img/still-finished.jpg 1280w" sizes="100vw" width="1280" height="720" alt="The finished office floor in the 4D model, every room built and furnished" loading="lazy" decoding="async" style="--pos: 50% 42%"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html"><img src="assets/img/logo-poster.jpg" srcset="assets/img/logo-poster-172.jpg 172w, assets/img/logo-poster.jpg 312w" sizes="86px" width="312" height="160" alt="ScopeHound" loading="lazy" decoding="async"></a>
+          <p class="footer__lede">4D logistics models for contractors.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="index.html#services">Scopes of 4D model</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="drones.html">Drone surveys</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Films</h3><ul><li><a href="index.html#fitout">Office fit-out</a></li><li><a href="index.html#site">A site model in five phases</a></li><li><a href="index.html#planner">SiteLogix planner</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="index.html#story">How a model is built</a></li><li><a href="index.html#stack">Tools behind each model</a></li><li><a href="model.html">3D structural model</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="index.html#contact">Book a call</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <div class="footer__rights">
+          <span>&copy; 2026 Scope Hound LLC</span>
+          <a class="btn btn--secondary btn--sm" href="credits.html">Licensing credits</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

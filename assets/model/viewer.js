@@ -7,10 +7,23 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const stage = document.querySelector("[data-model]");
-if (stage) init(stage);
+// Hero use (data-model-interact="none"): no drag or zoom, so the page still scrolls over it; data-model-gate is a
+// media query the 3D needs (otherwise the still image under it stays); data-model-lazy waits for the page to load;
+// data-model-offset="x y" shifts the picture by fractions of the frame (the model beside or above the words).
+document.querySelectorAll("[data-model]").forEach((stage) => {
+  const gate = stage.dataset.modelGate;
+  if (gate && !matchMedia(gate).matches) return;
+  if (!("modelLazy" in stage.dataset)) return init(stage);
+  const go = () => (window.requestIdleCallback ? requestIdleCallback(() => init(stage), { timeout: 1500 }) : setTimeout(() => init(stage), 200));
+  if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
+});
 
 function init(stage) {
+  const interact = stage.dataset.modelInteract !== "none";
+  const offWide = (stage.dataset.modelOffset || "0 0").split(" ").map(Number);
+  const offTall = (stage.dataset.modelOffsetTall || "0 0").split(" ").map(Number);   // a portrait frame
+  const hero = stage.closest(".hero");
+  const fit = Number(stage.dataset.modelFit) || 1;      // > 1 stands the camera further back
   const canvas = stage.querySelector("canvas");
   const status = stage.querySelector("[data-model-status]");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -42,6 +55,7 @@ function init(stage) {
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 2000);
   const controls = new OrbitControls(camera, canvas);
+  controls.enabled = interact;
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.maxPolarAngle = Math.PI * 0.495;          // never below the ground
@@ -61,6 +75,7 @@ function init(stage) {
     }
     if (on) requestRender();
   }
+  if (turnBtn) turnBtn.hidden = false;               // (a hero keeps it hidden until the 3D is running)
   turnBtn?.addEventListener("click", () => setTurning(!wantTurn));
   reduce.addEventListener?.("change", () => setTurning(!reduce.matches));
   setTurning(wantTurn);
@@ -76,6 +91,10 @@ function init(stage) {
     renderer.setPixelRatio(dprCap);
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / Math.max(r.height, 1);
+    // a landscape frame takes data-model-offset, a portrait one data-model-offset-tall
+    const [offX, offY] = camera.aspect > 1.2 ? offWide : offTall;
+    if (offX || offY) camera.setViewOffset(r.width, r.height, -offX * r.width, -offY * r.height, r.width, r.height);
+    else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     if (modelRoot && !userMoved) frameModel(modelRoot);
     requestRender();
@@ -90,7 +109,7 @@ function init(stage) {
   }
   function frame(now) {
     pending = false;
-    if (!onScreen || document.hidden) return;
+    if (!onScreen || document.hidden || hero?.classList.contains("is-playing")) return;
     const dt = now - last; last = now;
     if (dt > 40 && dprCap > 1) { if (++slowFrames > 20) { dprCap = Math.max(1, dprCap - 0.5); slowFrames = 0; resize(); } }
     else slowFrames = 0;
@@ -132,7 +151,7 @@ function init(stage) {
     // fit the bounding sphere in the NARROWER of the two fields of view (a phone is portrait)
     const vfov = THREE.MathUtils.degToRad(camera.fov);
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
-    const dist = radius / Math.sin(Math.min(vfov, hfov) / 2) * (camera.aspect < 1 ? 0.8 : 0.72);
+    const dist = radius / Math.sin(Math.min(vfov, hfov) / 2) * (camera.aspect < 1 ? 0.8 : 0.72) * fit;
     controls.target.copy(centre);
     camera.position.copy(centre).add(new THREE.Vector3(-0.62, 0.42, 0.66).normalize().multiplyScalar(dist));
     camera.near = dist / 100; camera.far = dist * 10; camera.updateProjectionMatrix();

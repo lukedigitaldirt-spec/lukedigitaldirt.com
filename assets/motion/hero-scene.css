@@ -10,3 +10,4 @@
 .hero-scene__beats{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .hero-scene__beat{padding:8px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(10,12,16,.35);font-size:14px}
 @media (max-width:640px){.hero-scene__img{object-position:30% center}}
+.hero-scene__img{background:#000}

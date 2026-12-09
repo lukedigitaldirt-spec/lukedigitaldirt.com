@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/motion/hero-scene.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
@@ -178,6 +179,27 @@
 </header>
 
 <main id="top">
+  <!-- Hero scene: still image now; swap assets/img/hero-scene.png for the Nano Banana render (same filename, 1920px+ wide) -->
+  <section class="hero-scene" id="hero-scene" aria-label="4D logistics overview" data-hero-scene>
+    <div class="hero-scene__stage" aria-hidden="false">
+      <img class="hero-scene__img" src="assets/img/hero-scene.png" alt="A project team in a boardroom reviews a 4D logistics model on a wall screen, with the city skyline beyond the windows" decoding="async" fetchpriority="high">
+      <div class="hero-scene__shade" aria-hidden="true"></div>
+    </div>
+    <div class="wrap hero-scene__in">
+      <div class="hero-scene__copy">
+        <p class="hero-scene__eyebrow">4D logistics for shareholders and OAC teams</p>
+        <h1>See the build, the site and the schedule in one model.</h1>
+        <p class="hero-scene__lead">Every decision is made with the full picture, so the people who approve the work understand exactly what happens, where, and when.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#contact">Book a call</a><a class="btn" href="#planner">See the planner</a></div>
+      </div>
+      <ol class="hero-scene__beats" aria-label="What the model shows">
+        <li class="hero-scene__beat">Show the sequence</li>
+        <li class="hero-scene__beat">Test the logistics</li>
+        <li class="hero-scene__beat">Decide with confidence</li>
+      </ol>
+    </div>
+  </section>
+
   <!-- the clinic hero (layout A): the clinic's frame turns behind; CLIENT FILE film assets/video/tower-4d.mp4 behind the play button -->
   <section class="hero hero--film hero--clinic" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text hero__in">
@@ -461,5 +483,7 @@
 <script type="module" src="assets/diagrams/mount.js"></script>
 <script type="module" src="assets/moments/moments.js"></script>
 <script type="module" src="assets/model/viewer.js"></script>
+<script src="assets/vendor/gsap/gsap.min.js"></script>
+<script src="assets/motion/hero-scene.js"></script>
 </body>
 </html>

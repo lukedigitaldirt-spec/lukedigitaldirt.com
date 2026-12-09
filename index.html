@@ -179,10 +179,12 @@
 </header>
 
 <main id="top">
-  <!-- Hero scene: still image now; swap assets/img/hero-scene.png for the Nano Banana render (same filename, 1920px+ wide) -->
+  <!-- Hero scene: looping muted video (assets/video/hero-scene.mp4), poster frame in assets/img/hero-scene-poster.jpg -->
   <section class="hero-scene" id="hero-scene" aria-label="4D logistics overview" data-hero-scene>
-    <div class="hero-scene__stage" aria-hidden="false">
-      <img class="hero-scene__img" src="assets/img/hero-scene.png" alt="A project team in a boardroom reviews a 4D logistics model on a wall screen, with the city skyline beyond the windows" decoding="async" fetchpriority="high">
+    <div class="hero-scene__stage">
+      <video class="hero-scene__img" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-scene-poster.jpg" aria-hidden="true" disablepictureinpicture>
+        <source src="assets/video/hero-scene.mp4" type="video/mp4">
+      </video>
       <div class="hero-scene__shade" aria-hidden="true"></div>
     </div>
     <div class="wrap hero-scene__in">

@@ -109,7 +109,8 @@ function remoteContent(){
 /* ── sign in ── */
 function showLogin(cfg){
   $('#login').hidden=false;$('#editor').hidden=true;
-  var saved=JSON.parse(sessionStorage.getItem(AUTH_KEY)||localStorage.getItem(AUTH_KEY)||'null');
+  localStorage.removeItem(AUTH_KEY);   // drop any token saved by an older version
+  var saved=JSON.parse(sessionStorage.getItem(AUTH_KEY)||'null');
   $('#l-repo').value=(saved&&saved.repo)||(cfg&&cfg.repo)||'';
   $('#l-branch').value=(saved&&saved.branch)||(cfg&&cfg.branch)||'main';
   if(saved&&saved.token){state.auth=saved;signIn(true);}
@@ -126,8 +127,7 @@ function signIn(silent){
     var repo=r[0];
     if(!repo.permissions||!repo.permissions.push)throw new Error('This token can read the repo but cannot write to it. Give it Contents: Read and write.');
     state.auth.user=r[1].login||'';
-    var store=$('#l-remember').checked||(silent&&localStorage.getItem(AUTH_KEY))?localStorage:sessionStorage;
-    store.setItem(AUTH_KEY,JSON.stringify(state.auth));
+    sessionStorage.setItem(AUTH_KEY,JSON.stringify(state.auth));   // session only: never persisted to disk
     return remoteContent();
   }).then(function(file){
     if(file&&file.content){state.baseSha=file.sha;return JSON.parse(utf8b64(file.content));}

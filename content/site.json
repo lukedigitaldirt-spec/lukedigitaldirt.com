@@ -8,13 +8,7 @@
     "brand": "Scope Hound LLC",
     "mark": "SH",
     "tagline": "Measure. Move. Sign off.",
-    "nav": [
-      { "label": "Home", "href": "index.html" },
-      { "label": "Work", "href": "work.html" },
-      { "label": "SiteLogix", "href": "sitelogix.html" },
-      { "label": "Free Skills", "href": "skills.html" },
-      { "label": "Research", "href": "research.html" }
-    ],
+    "nav": [],
     "ticker": {
       "show": true,
       "href": "research.html",
@@ -41,7 +35,7 @@
       }
     },
     "background": {
-      "objects": ["lidar", "drone", "irgun", "hardhat", "cone", "container", "cabinet", "foldertree", "controller", "shield", "terminal"],
+      "objects": ["drone", "irgun", "hardhat", "cone", "container", "cabinet", "foldertree", "controller", "shield", "terminal"],
       "count": 14,
       "mobileCount": 8,
       "speed": 1,
@@ -87,8 +81,8 @@
           "title": "Field capture.",
           "lead": "The tools that turn a site into data.",
           "items": [
-            { "shape": "lidar", "label": "LiDAR scanner", "text": "Point clouds for as-builts and clash checks." },
-            { "shape": "drone", "label": "DJI drone", "text": "Progress and logistics from above." },
+            { "shape": "drone", "label": "Drone photogrammetry", "text": "Point clouds and models from overlapping photos." },
+            { "shape": "controller", "label": "Drone survey", "text": "Progress and logistics from above." },
             { "shape": "irgun", "label": "IR thermometer", "text": "Surface temps for curing, MEP, and envelope." },
             { "shape": "hardhat", "label": "Safety systems", "text": "Hazards logged where they're found." },
             { "shape": "container", "label": "Supply chain", "text": "Deliveries tracked from release to laydown." },

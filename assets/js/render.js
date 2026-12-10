@@ -137,8 +137,8 @@ function shell(data,page){
     out+='<a class="ticker" href="'+href(t.href||'#')+'" aria-label="'+esc(t.label)+'"><div class="ticker-track" aria-hidden="true">'+run+run+'</div></a>';
   }
   out+='<header class="nav"><a class="brand" href="index.html"><span class="brand-mark">'+esc(site.mark)+'</span><span class="brand-name">'+esc(site.brand)+'</span></a>'+
-    '<button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button><ul class="nav-links" id="nav-links">'+
-    (site.nav||[]).map(function(n){return'<li><a href="'+href(n.href)+'"'+(n.href===page.file?' aria-current="page"':'')+'>'+esc(n.label)+'</a></li>';}).join('')+'</ul></header>';
+    ((site.nav||[]).length?'<button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button><ul class="nav-links" id="nav-links">'+
+    (site.nav||[]).map(function(n){return'<li><a href="'+href(n.href)+'"'+(n.href===page.file?' aria-current="page"':'')+'>'+esc(n.label)+'</a></li>';}).join('')+'</ul>':'')+'</header>';
   out+='<main>'+(page.sections||[]).map(function(s,i){
     if(s.hidden||!R[s.type])return'';
     var html=R[s.type](s);

@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/motion/hero-scene.css">
+<link rel="stylesheet" href="assets/journey/journey.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
@@ -53,7 +54,9 @@
   --display-tracking-xl: -0.04em;
 }
 /* the client's logo animation in the bar: its paper ground is multiplied away */
-.nav__logo .logo-film, .footer .nav__logo img { height: 44px; width: auto; mix-blend-mode: multiply; filter: brightness(1.07); }
+.nav__logo .logo-film, .footer .nav__logo img { height: 58px; width: auto; mix-blend-mode: multiply; filter: brightness(1.07); }
+/* the logo's flight: it starts large over the hero and lands here, top left, and the header is its only resting place */
+.nav__logo.is-flying { transform-origin: 50% 50%; will-change: transform; }
 /* the footer's logo link carries the page ground, so the logo's white paper blends into it */
 .footer .nav__logo { background: var(--p-bg); }
 /* the ripple the logo sends out on a click (the client's ask) */
@@ -154,6 +157,12 @@
 </style>
 </head>
 <body>
+<div class="journey-bg" aria-hidden="true">
+  <div class="journey-bg__layer journey-bg__bleed"></div>
+  <div class="journey-bg__layer journey-bg__sift"></div>
+  <div class="journey-bg__layer journey-bg__earth"></div>
+  <canvas class="journey-bg__grain"></canvas>
+</div>
 <!-- type: service | deal: hero clinic (the clinic model turning behind glass; the tower film behind its play button), nav nav-mega, footer footer-columns, close close-type, buttons solid, mark the client's logo film, palette stone-blueprint (a drawing-office grey with blueprint blue, for a firm that models construction sites), type host, moments pinned-chapters (#story) and word-highlight (#offer) -->
 
 <header class="nav nav--glass">
@@ -409,6 +418,29 @@
     </div>
   </section>
 </main>
+<section class="strata" aria-labelledby="strata-h">
+  <div class="strata__head">
+    <h2 id="strata-h">Every project starts in the ground</h2>
+    <p>Before the first pour, the site is a stack of layers. The schedule starts at the bottom and works up.</p>
+  </div>
+  <div class="strata__wrap">
+    <svg viewBox="0 0 1000 420" role="img" aria-labelledby="strata-t strata-d">
+      <title id="strata-t">A section through the ground, drawn in layers</title>
+      <desc id="strata-d">Topsoil, structural fill, gravel base, footing concrete, clay and bedrock, each with its construction role.</desc>
+      <g class="band"><path d="M0 0 Q250 -8 500 0 T1000 0 V70 Q750 78 500 70 T0 70 Z" fill="#5a4630"/><text class="label" x="28" y="42">Topsoil: clearing and grading</text></g>
+      <g class="band"><path d="M0 70 Q250 62 500 70 T1000 70 V130 Q750 138 500 130 T0 130 Z" fill="#8a6d4b"/><text class="label" x="28" y="104">Structural fill: compaction tests</text></g>
+      <g class="band"><path d="M0 130 Q250 122 500 130 T1000 130 V190 Q750 198 500 190 T0 190 Z" fill="#a7906c"/><text class="label" x="28" y="164">Gravel base: pad and road</text></g>
+      <g class="band"><path d="M0 190 Q250 182 500 190 T1000 190 V240 Q750 248 500 240 T0 240 Z" fill="#d9ccb4"/><text class="label" x="28" y="219" style="fill:#2d2319">Footing: the first concrete</text></g>
+      <g class="band"><path d="M0 240 Q250 232 500 240 T1000 240 V320 Q750 328 500 320 T0 320 Z" fill="#6e5d4e"/><text class="label" x="28" y="284">Clay: the geotech report sets the footing</text></g>
+      <g class="band"><path d="M0 320 Q250 312 500 320 T1000 320 V420 H0 Z" fill="#3d3228"/><text class="label" x="28" y="372">Bedrock: the line the schedule starts from</text></g>
+    </svg>
+    <ul class="strata__legend">
+      <li><strong>Read the layers</strong>Each band is a check: clearing, compaction, base, footing.</li>
+      <li><strong>Sequence follows the ground</strong>No activity is scheduled on a layer until the layer below it is accepted.</li>
+    </ul>
+  </div>
+</section>
+
 
 <footer class="footer closing" aria-labelledby="close-h">
   <div class="wrap">
@@ -449,6 +481,24 @@
   // the film's first 1.2 seconds are an empty ground: it starts where the letters come in, so the bar is not left without a logo
   var from = 1.2;
   if (film && !still.matches) { film.currentTime = from; var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+  // the flight: the logo opens large over the hero and travels to its resting place, the top left of the header
+  if (logo && !still.matches && window.scrollY === 0) {
+    var flyScale = 3.4;
+    var r0 = logo.getBoundingClientRect();
+    var dx = window.innerWidth / 2 - (r0.left + r0.width / 2);
+    var dy = window.innerHeight * 0.42 - (r0.top + r0.height / 2);
+    logo.classList.add('is-flying');
+    logo.style.transition = 'none';
+    logo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + flyScale + ')';
+    void logo.offsetWidth;
+    logo.style.transition = 'transform 1.8s cubic-bezier(.65,0,.2,1)';
+    logo.style.transform = 'none';
+    setTimeout(function () {
+      logo.classList.remove('is-flying');
+      logo.style.transition = '';
+      logo.style.transform = '';
+    }, 1900);
+  }
   var play = document.querySelector('.hero--film .ly-play[data-film]');
   if (play) play.addEventListener('click', function () { var hero = play.closest('.hero'); if (hero) hero.classList.add('is-playing'); });
   if (logo) logo.addEventListener('click', function () {
@@ -468,6 +518,7 @@
   });
 })();
 </script>
+<script src="assets/journey/journey.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

@@ -1,0 +1,118 @@
+/* ScopeHound, "drafting room at night": the pro restyle.
+   One dark graphite ground, warm paper-white type and one accent (the blueprint blue the brand already uses,
+   lifted so it reads on dark). Big uppercase display heads over quiet body text, a frosted fixed header,
+   a weighted wheel glide (assets/glide.js) and calm form fields. Loaded last on every page, so it is the
+   single place the look is set. html:root beats the pages' own :root palettes whatever the order. */
+
+html:root {
+  --p-bg: #111316;          /* graphite, a touch of steel */
+  --p-surface: #191c20;
+  --p-ink: #ecebe6;         /* paper white, warm like the old stone ground */
+  --p-muted: #9d9c95;
+  --p-accent: #6f96ff;      /* blueprint blue, lifted for a dark ground */
+  --p-accent-ink: #0c0e12;
+  --p-action: #6f96ff;
+  --p-action-ink: #0c0e12;
+  /* the inverse is the old drawing-office stone, for any band that wants to flip */
+  --p-inv-bg: #dfdedb; --p-inv-surface: #d3d2ce; --p-inv-ink: #26251e; --p-inv-muted: #5a5850;
+  --p-inv-accent: #2456d6; --p-inv-accent-ink: #ffffff; --p-inv-action: #2456d6; --p-inv-action-ink: #ffffff;
+
+  --display-weight: 600;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.035em;
+  --pro-line: rgb(236 235 230 / .1);
+  --pro-ease: cubic-bezier(.65, 0, .35, 1);
+  color-scheme: dark;
+  /* in-page links land below the fixed header, not under it */
+  scroll-padding-top: calc(var(--nav, 72px) + 16px);
+}
+html:root body { background: var(--p-bg); }
+/* in-page links glide to their section; a visitor who asks for less motion gets the jump */
+@media (prefers-reduced-motion: no-preference) { html:root { scroll-behavior: smooth; } }
+::selection { background: color-mix(in oklab, var(--p-accent) 40%, transparent); color: var(--p-ink); }
+
+/* ---- type: the page and section heads set big, tight and in capitals; everything else stays sentence case */
+h1, h2 { text-transform: uppercase; }
+h1 { letter-spacing: var(--display-tracking-xl); line-height: .98; }
+h2 { line-height: 1.02; }
+h3 { font-weight: 600; letter-spacing: -0.01em; }
+main .section p { color: color-mix(in oklab, var(--ink, var(--p-ink)) 80%, transparent); }
+.eyebrow, .t-eyebrow { color: var(--p-accent); letter-spacing: .14em; }
+.hero-scene__eyebrow { color: #fff; letter-spacing: .16em; }
+
+/* ---- header: frosted dark glass with a hairline, fixed over the page */
+.nav.nav--glass {
+  background: rgb(14 16 19 / .5);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  backdrop-filter: blur(28px) saturate(140%);
+  border-bottom: 1px solid var(--pro-line);
+  box-shadow: none;
+}
+/* the logo film is ink on white paper: turned negative (light ink on black, the blue kept blue) and set on a
+   small black badge, so it reads as a deliberate mark on the glass rather than a white tile */
+.nav__logo .logo-film, .footer .nav__logo img, .nav__logo img {
+  mix-blend-mode: normal; filter: invert(1) hue-rotate(180deg) contrast(1.2);
+}
+.nav.nav--glass .nav__logo, .footer .nav__logo {
+  background: #000; border-radius: 8px; padding: 0 6px; box-shadow: 0 0 0 1px var(--pro-line);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav.nav--glass { background: var(--p-bg); } }
+@media (prefers-reduced-transparency: reduce) { .nav.nav--glass { background: var(--p-bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* ---- glass panels over the model and the films: dark smoked glass in place of frosted white */
+.glass, .hero--clinic .hero__over > :first-child {
+  background: linear-gradient(150deg, rgb(25 28 32 / .72), rgb(17 19 22 / .5) 60%, rgb(25 28 32 / .62));
+  border: 1px solid var(--pro-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 18px 48px -14px rgb(0 0 0 / .6);
+  color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); --action: var(--p-action); --action-ink: var(--p-action-ink);
+  --line: var(--pro-line); --line-strong: rgb(236 235 230 / .22);
+}
+.glass::before { opacity: .12; }
+.glass-btn:hover { background: rgb(255 255 255 / .08); }
+.hero--clinic .hero__over .hero__lead, .hero--clinic .ly-play, .hero--clinic .ly-play__label { color: var(--p-ink); }
+.hero--clinic .ly-play__label small { color: var(--p-muted); }
+.hero--clinic .ly-play__disc { color: var(--p-accent-ink); box-shadow: 0 8px 28px -6px rgb(111 150 255 / .55); }
+.hero--clinic .hero__media { background: radial-gradient(110% 95% at 62% 42%, #22262c 0%, #16191d 55%, #0f1114 100%); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .hero--clinic .hero__over > :first-child, .glass-btn:hover { background: rgb(25 28 32 / .96); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .hero--clinic .hero__over > :first-child, .glass-btn:hover { background: var(--p-surface); }
+}
+
+/* ---- the scroll ground behind the page: kept, but sunk under a graphite veil so it reads as a faint tint */
+.journey-bg { background: var(--p-bg); }
+.journey-bg::after { content: ""; position: absolute; inset: 0; background: rgb(17 19 22 / .86); }
+
+/* ---- rows and dividers: thin hairlines, the drafting-sheet grid */
+.rows > li { border-color: var(--pro-line); }
+
+/* ---- buttons: square-ish, a measured lift on hover */
+.btn { transition: background-color .35s var(--pro-ease), color .35s var(--pro-ease), border-color .35s var(--pro-ease), transform .35s var(--pro-ease); }
+.btn--primary:hover { transform: translateY(-1px); }
+
+/* ---- the contact form: quiet dark fields, a hairline that brightens and an accent glow on focus */
+.field label { color: var(--p-muted); font-weight: 500; letter-spacing: .02em; }
+.field :is(input, select, textarea) {
+  background: rgb(255 255 255 / .03);
+  border: 1px solid rgb(236 235 230 / .16);
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.field :is(input, select, textarea):hover { border-color: rgb(236 235 230 / .3); }
+.field :is(input, select, textarea):focus-visible {
+  outline: none; border-color: var(--p-accent); background: rgb(255 255 255 / .05);
+  box-shadow: 0 0 0 3px rgb(111 150 255 / .22);
+}
+
+/* ---- links in running text: an underline that draws in from the left */
+main p a:not(.btn), footer a:not(.btn):not(.nav__logo) {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .6s var(--pro-ease);
+}
+main p a:not(.btn):hover, footer a:not(.btn):not(.nav__logo):hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .field :is(input, select, textarea), main p a, footer a { transition: none; }
+  .btn--primary:hover { transform: none; }
+}

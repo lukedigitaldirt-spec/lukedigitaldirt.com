@@ -482,7 +482,11 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   // the film's first 1.2 seconds are an empty ground: it starts where the letters come in, so the bar is not left without a logo
   var from = 1.2;
+  // the film's last frames fade to blank paper, so it holds on the full logo at 7.5 seconds and stays there
+  var hold = 7.5;
+  if (film) film.addEventListener('timeupdate', function () { if (film.currentTime >= hold) { film.pause(); film.currentTime = hold; } });
   if (film && !still.matches) { film.currentTime = from; var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+  else if (film) { film.addEventListener('loadeddata', function () { film.currentTime = hold; }, { once: true }); }
   // the flight: the logo opens large over the hero and travels to its resting place, the top left of the header
   if (logo && !still.matches && window.scrollY === 0) {
     var flyScale = 3.4;

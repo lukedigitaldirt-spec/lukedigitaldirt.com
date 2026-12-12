@@ -169,7 +169,7 @@
     var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nSchedule software: ' + v('software') +
       '\nScope: ' + v('scope') + '\n\nProject:\n' + v('project');
     note.textContent = 'Opening your mail app with the request.';
-    location.href = 'mailto:hello@scopehound.example?subject=' + encodeURIComponent('Call request: ' + v('scope')) + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:luke@scope-hound.com?subject=' + encodeURIComponent('Call request: ' + v('scope')) + '&body=' + encodeURIComponent(body);
   });
 
   // 5. the strata: each band lands as the section comes into view

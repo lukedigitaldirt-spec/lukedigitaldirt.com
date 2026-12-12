@@ -62,6 +62,11 @@
 .price-group__h { display: flex; align-items: center; gap: .45em; margin: var(--s-6) 0 var(--s-3); font-size: 1.2em; }
 .price-group__h .tier-ico { width: 1.3em; height: 1.3em; }
 .price-note { margin-top: var(--s-3); color: var(--p-muted); }
+/* the price list is taller than one desktop screen: the section grows with it instead of running under the closing band */
+@media (min-width: 1280px) {
+  main > section#prices { height: auto; min-height: 100vh; min-height: 100svh; }
+  main > section#prices > .wrap { height: auto; }
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <link rel="stylesheet" href="assets/pro.css">

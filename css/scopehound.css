@@ -1180,6 +1180,15 @@ button, input, select, textarea {
   color: var(--text-primary);
   outline: none;
   transition: border-color 0.16s ease;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intake-grid > *,
+.form-row > *,
+.form-group {
+  min-width: 0;
 }
 
 .form-control:focus {

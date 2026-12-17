@@ -25,6 +25,19 @@
     panelBg: 'rgba(9, 11, 16, 0.86)'
   };
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Speed of one canvas animation this frame: 1 = run, 0 = hold the current picture.
+  function motionRate(canvas) {
+    const box = canvas.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > window.innerHeight) return 0;
+    // The simulator follows its own PLAY/PAUSE button, so reduced-motion visitors can still opt in.
+    if (canvas.id === 'ops-blueprint-canvas') {
+      return document.getElementById('ops-play-btn').textContent === 'PAUSE' ? 1 : 0;
+    }
+    return reducedMotion ? 0 : 1;
+  }
+
   function setupHiDPICanvas(canvas) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
@@ -49,7 +62,7 @@
     let mode = {
       showRadius: true,
       pointCloudOnly: false,
-      assembly: 0,
+      assembly: reducedMotion ? 1 : 0,
       targetAssembly: 1,
       yaw: -0.62,
       slewAngle: 0.45,
@@ -226,7 +239,7 @@
     }
     if (btnSequence) {
       btnSequence.addEventListener('click', () => {
-        mode.assembly = 0.02;
+        mode.assembly = reducedMotion ? 1 : 0.02;
       });
     }
 
@@ -241,9 +254,9 @@
       const { ctx, w, h } = setupHiDPICanvas(canvas);
       ctx.clearRect(0, 0, w, h);
 
-      mode.time += 0.014;
+      mode.time += 0.014 * motionRate(canvas);
       if (mode.assembly < mode.targetAssembly) {
-        mode.assembly = Math.min(1, mode.assembly + 0.012);
+        mode.assembly = Math.min(1, mode.assembly + 0.012 * motionRate(canvas));
       }
       const ease = 1 - Math.pow(1 - mode.assembly, 3);
       if (hudPct) {
@@ -557,7 +570,7 @@
 
     let currentIdx = 0;
     let progress = 0.42; // 0..1 schedule scrubber
-    let playing = true;
+    let playing = !reducedMotion;
     let t = 0;
 
     const slider = document.getElementById('ops-day-slider');
@@ -614,6 +627,7 @@
     }
 
     updateTelemetry(0);
+    if (playBtn && !playing) playBtn.textContent = 'PLAY';
 
     function drawBlueprintGrid(ctx, w, h) {
       const step = 28;
@@ -664,10 +678,10 @@
     function renderScene() {
       const { ctx, w, h } = setupHiDPICanvas(canvas);
       ctx.clearRect(0, 0, w, h);
-      t += 0.02;
+      t += 0.02 * motionRate(canvas);
 
       if (playing) {
-        progress = (progress + 0.0018) % 1;
+        progress = (progress + 0.0018 * motionRate(canvas)) % 1;
         const dayNum = Math.max(1, Math.round(progress * 90));
         if (slider) slider.value = String(dayNum);
         if (dayReadout) dayReadout.textContent = 'DAY ' + String(dayNum).padStart(2, '0') + ' / 90';
@@ -1139,7 +1153,7 @@
     function draw() {
       const { ctx, w, h } = setupHiDPICanvas(canvas);
       ctx.clearRect(0, 0, w, h);
-      tick += 0.016;
+      tick += 0.016 * motionRate(canvas);
 
       const cx = w * 0.5;
       const cy = h * 0.5;

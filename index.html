@@ -1,533 +1,823 @@
-<!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ScopeHound: 4D logistics models for contractors</title>
-<meta name="description" content="ScopeHound codes a 4D logistics model of your construction site and links it to the schedule you already run. Models from $1,900, priced at $95 an hour.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ScopeHound: 4D logistics models for contractors">
-<meta property="og:description" content="A 4D model of your site, linked to the schedule you already run. Models from $1,900.">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="share.jpg">
-<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#111316">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/motion/hero-scene.css">
-<link rel="stylesheet" href="assets/journey/journey.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
-<link rel="stylesheet" href="assets/glass.css">
-<link rel="modulepreload" href="assets/vendor/three/build/three.module.js">
-<script type="importmap">
-{ "imports": {
-    "three": "./assets/vendor/three/build/three.module.js",
-    "three/addons/": "./assets/vendor/three/addons/"
-} }
-</script>
-
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
-<style>
-:root {
-  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
-  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
-  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
-  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
-  --font-display: "Host Grotesk", system-ui, sans-serif;
-  --font-text: "Host Grotesk", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.04em;
-}
-/* the client's logo animation in the bar: its paper ground is multiplied away */
-.nav__logo .logo-film, .footer .nav__logo img { height: 58px; width: auto; mix-blend-mode: multiply; filter: brightness(1.07); }
-/* the logo's flight: it starts large over the hero and lands here, top left, and the header is its only resting place */
-.nav__logo.is-flying { transform-origin: 50% 50%; will-change: transform; }
-/* the footer's logo link carries the page ground, so the logo's white paper blends into it */
-.footer .nav__logo { background: var(--p-bg); }
-/* the ripple the logo sends out on a click (the client's ask) */
-.radar-ring { position: fixed; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; border: 1.5px solid var(--p-accent); pointer-events: none; z-index: 60; transform: scale(0.04); opacity: 0.9; animation: radar-ping 1.6s cubic-bezier(.22, 1, .36, 1) forwards; }
-@keyframes radar-ping { to { transform: scale(1); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .radar-ring { display: none; } }
-/* inside the visuals: the films are screen recordings, so they are shown whole, never cropped */
-.hero--film .hero__media > img, .hero--film .hero__media > video { object-fit: contain; }
-/* while the hero film plays, the words step aside (still read by a screen reader), so the film is seen whole */
-.hero--film.is-playing .hero__over { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 1023px) {
-  .hero--film .hero__media > img { object-fit: cover; object-position: 52% 50%; }
-  .hero__over > :first-child { justify-self: center; width: min(100%, 78vw); }
-}
-.shot { --ratio: 75%; }
-@media (max-width: 1023px) { .shot { --ratio: 48%; } }
-.film { --ratio: 56.25%; background: #0b0c0e; }
-.grid:has(> .stats) { margin-bottom: var(--head-gap); }
-.grid:has(> .stats) > .section-head { margin-bottom: 0; }
-@media (min-width: 640px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1023px) { .grid:has(> .stats) { row-gap: var(--s-6); } }
-@media (max-width: 639px) { .stats { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 1023px) { #contact textarea { min-height: 0; height: 56px; } }
-.film > video.frame__img { object-fit: contain; }
-.film--wide { --ratio: 37.3%; }
-.film--session { --ratio: 68%; }
-@media (max-width: 639px) { .film--session { --ratio: 42%; } }
-.aerial { --ratio: 80%; }
-@media (max-width: 1023px) { .aerial { --ratio: 52%; } }
-.stack-dg { --p-h: 440px; --ground-bg: var(--p-surface); }
-@media (max-width: 1023px) { .stack-dg { --p-h: 300px; } }
-@media (max-width: 639px) { .stack-dg { --p-h: 176px; } #stack .rows > li:not(:first-child) { padding-block: 8px; } #stack .rows > li:first-child { padding-bottom: 8px; } }
-.bring .ic { width: 24px; height: 24px; margin-right: var(--s-3); vertical-align: -6px; color: var(--p-muted); }
-/* a tablet and a phone: the planner's three films share one screen */
-@media (max-width: 1023px) {
-  main > section#planner { --h: 1; --hm: 1; }
-  main > section#planner > .wrap { display: flex; flex-direction: column; row-gap: var(--s-6); }
-  main > section#planner > .wrap > * { align-self: stretch; }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  #planner .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #planner .grid > * { grid-column: auto; }
-}
-/* a small laptop: the film takes what the taller two-line head leaves of one screen; the story's stage stays one
-   screen tall (the section is a flex column there, which would stretch it to two); the planner's two sessions sit in
-   the middle of their screen */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  main > section#story.is-live > .mo-pc__grid { flex: 0 0 auto; }
-  main > section#planner > .wrap > .grid:last-child { align-self: center; }
-  .stats .t-stat { font-size: 24px; }
-  #site .fit-screen, #fitout .fit-screen { --ly-head: 232px; }
-}
-/* a tablet and a phone: the story's steps at rest fill its two screens, each step's picture taking what its row leaves */
-@media (max-width: 1023px) {
-  main > section#story:not(.is-live) { min-height: 200vh; min-height: 200svh; }
-  main > section#story:not(.is-live) > .mo-pc__grid { grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; }
-  #story:not(.is-live) .mo-pc__text { grid-template-rows: auto minmax(0, 1fr); }
-  #story:not(.is-live) .mo-pc__steps { grid-auto-rows: minmax(0, 1fr); }
-  #story:not(.is-live) .mo-pc__step { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; }
-  #story:not(.is-live) .mo-pc__step h3, #story:not(.is-live) .mo-pc__step p { grid-column: 1; align-self: start; }
-  #story:not(.is-live) .mo-pc__step .mo-pc__visual { grid-column: 1; grid-row: 3; position: relative; align-self: stretch; min-height: 96px; margin: var(--s-3) 0 0; }
-  #story:not(.is-live) .mo-pc__visual > img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; }
-}
-/* the rights line and the credits button sit together at the foot of every page */
-.footer__rights { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
-/* ---- the clinic hero: the clinic's steel frame turns behind the words, which stand on glass */
-.hero--clinic .hero__media { background: radial-gradient(110% 95% at 62% 42%, #f1f0ed 0%, #e4e3df 55%, #d6d5d0 100%); color: var(--p-ink); }
-.clinic-still { position: absolute; inset: 0; background: url("assets/model/clinic-still.webp") var(--still-pos, 50% 45%) / var(--still-size, contain) no-repeat; transition: opacity .7s var(--ease, ease); }
-.hero--clinic .model__canvas { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease, ease); }
-.hero--clinic .model__canvas canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
-.hero--clinic[data-model-ready], [data-model-ready] .model__canvas { opacity: 1; }
-[data-model-ready] .clinic-still { opacity: 0; }
-.hero--clinic .hero__over > :first-child {
-  background: linear-gradient(150deg, rgb(255 255 255 / .5), rgb(255 255 255 / .22) 60%, rgb(255 255 255 / .32));
-  color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); --action: var(--p-action); --action-ink: var(--p-action-ink);
-  --line: rgb(38 37 30 / .14); --line-strong: rgb(38 37 30 / .3);
-}
-.hero--clinic .hero__over .hero__lead { color: var(--p-ink); }
-.hero--clinic .ly-play { color: var(--p-ink); }
-.hero--clinic .ly-play__disc { background: var(--p-accent); color: #fff; box-shadow: 0 8px 24px -6px rgb(36 86 214 / .5); }
-.hero--clinic .ly-play__label { background: none; color: var(--p-ink); }
-.hero--clinic .ly-play__label small { color: var(--p-muted); }
-.clinic-tools { position: absolute; z-index: 3; display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.hero--clinic.is-playing .clinic-tools { display: none; }
-.hero--clinic .hero__media > video { z-index: 4; background: #000; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .hero--clinic .hero__over > :first-child { background: rgb(238 237 234 / .96); } }
-@media (prefers-reduced-transparency: reduce) { .hero--clinic .hero__over > :first-child { background: rgb(238 237 234); } }
-/* layout A: the model fills the frame to the right; the words on glass at the lower left; the film and the 3D link at the lower right */
-.clinic-tools { top: var(--s-5); right: var(--s-5); }
-.hero--clinic .clinic-still { --still-pos: 96% 79%; --still-size: 58% auto; }
-.hero--clinic .hero__over > :last-child { display: grid; gap: var(--s-3); justify-items: end; }
-.hero--clinic .hero__over .ly-play__label { padding: var(--s-3) var(--s-4); border-radius: 999px; }
-@media (max-width: 1023px) {
-  .hero--clinic .hero__over > :last-child { justify-items: start; justify-self: start; order: -1; }
-  .hero--clinic .clinic-still { --still-pos: 50% 18%; --still-size: auto 70%; }
-}
-@media (max-width: 639px) { .hero--clinic .clinic-still { --still-size: 112% auto; --still-pos: 30% 12%; } }
-</style>
-<link rel="stylesheet" href="assets/pro.css">
-<script src="assets/glide.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScopeHound | 4D Site Logistics, Precon Intelligence &amp; Governed Project Controls</title>
+  <meta name="description" content="ScopeHound turns construction schedules, drawings, and multi-trade bids into 4D site logistics simulations, leveled GMP scopes, and human-verified project controls.">
+  <meta name="theme-color" content="#111316">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ScopeHound | 4D Site Logistics, Precon Intelligence &amp; Governed Project Controls">
+  <meta property="og:description" content="Schedule-linked 4D site logistics models, 13-trade GMP bid leveling, and human-verified project controls for contractors, developers, and owners' reps.">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ScopeHound | 4D Site Logistics &amp; Governed Project Controls">
+  <meta name="twitter:description" content="Expose crane conflicts, haul bottlenecks, and bid scope gaps before crews mobilize.">
+  <meta name="twitter:image" content="share.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/scopehound.css">
 </head>
 <body>
-<div class="journey-bg" aria-hidden="true">
-  <div class="journey-bg__layer journey-bg__bleed"></div>
-  <div class="journey-bg__layer journey-bg__sift"></div>
-  <div class="journey-bg__layer journey-bg__earth"></div>
-  <canvas class="journey-bg__grain"></canvas>
-</div>
-<!-- type: service | deal: hero clinic (the clinic model turning behind glass; the tower film behind its play button), nav nav-mega, footer footer-columns, close close-type, buttons solid, mark the client's logo film, palette stone-blueprint (a drawing-office grey with blueprint blue, for a firm that models construction sites), type host, moments pinned-chapters (#story) and word-highlight (#offer) -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-<header class="nav nav--glass">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <!-- CLIENT FILE logo: assets/video/header-logo.mp4 (the logo animation, cropped to the wordmark) and assets/img/logo-poster.jpg (its last frame) -->
-    <a class="nav__logo" href="#top" aria-label="ScopeHound"><video class="logo-film" src="assets/video/header-logo.mp4" poster="assets/img/logo-poster.jpg" width="310" height="160" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></a>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#contact">Book a call</a>
-    </div>
-  </div>
-</header>
+  <!-- STICKY ARCHITECTURAL NAVIGATION -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="ScopeHound Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">ScopeHound</span>
+          <span class="brand-sub">4D LOGISTICS · PRECON · CONTROLS</span>
+        </span>
+      </a>
 
-<main id="top">
-  <!-- Hero scene: looping muted video (assets/video/hero-scene.mp4), poster frame in assets/img/hero-scene-poster.jpg -->
-  <section class="hero-scene" id="hero-scene" aria-label="4D logistics overview" data-hero-scene>
-    <div class="hero-scene__stage">
-      <video class="hero-scene__img" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-scene-poster.jpg" aria-hidden="true" disablepictureinpicture>
-        <source src="assets/video/hero-scene.mp4" type="video/mp4">
-      </video>
-      <div class="hero-scene__shade" aria-hidden="true"></div>
-    </div>
-    <div class="wrap hero-scene__in">
-      <div class="hero-scene__copy">
-        <p class="hero-scene__eyebrow">4D logistics models</p>
-        <h1>See each step before it happens.</h1>
-        <p class="hero-scene__lead">We link a 3D model to your schedule, so you can see what happens, where, and when.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#contact">Book a call</a><a class="btn" href="#planner">See the planner</a></div>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav-links">
+          <li class="nav-item">
+            <button class="nav-link" type="button">Capabilities <span class="nav-caret">▾</span></button>
+            <div class="dropdown-panel">
+              <a href="#capabilities" class="dropdown-link">
+                <span class="dropdown-title">4D Site Logistics &amp; Crane Studies</span>
+                <span class="dropdown-desc">Schedule-linked phasing, slew radii, haul loops, and keep-out zones on a 10-ft grid.</span>
+              </a>
+              <a href="#capabilities" class="dropdown-link">
+                <span class="dropdown-title">Precon GMP &amp; 13-Trade Bid Leveling</span>
+                <span class="dropdown-desc">Normalized scope matrices, exclusion detection, and historical schedule benchmarking.</span>
+              </a>
+              <a href="#controls" class="dropdown-link">
+                <span class="dropdown-title">Governed AI &amp; Project Controls</span>
+                <span class="dropdown-desc">Human-verified RFI, submittal, and schedule pipelines integrated with your stack.</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <button class="nav-link" type="button">Operations Lab <span class="nav-caret">▾</span></button>
+            <div class="dropdown-panel">
+              <a href="#operations-sim" class="dropdown-link">
+                <span class="dropdown-title">Interactive 6-Trade Blueprint Simulator</span>
+                <span class="dropdown-desc">Inspect abatement, mass excavation, crane picks, concrete pours, steel, and fit-out.</span>
+              </a>
+              <a href="#controls" class="dropdown-link">
+                <span class="dropdown-title">Document &amp; Schedule Dependency Graph</span>
+                <span class="dropdown-desc">See how bulletins, submittals, bid scopes, and 4D site logistics connect.</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <button class="nav-link" type="button">Who We Serve <span class="nav-caret">▾</span></button>
+            <div class="dropdown-panel">
+              <a href="#audiences" class="dropdown-link">
+                <span class="dropdown-title">General &amp; Specialty Contractors</span>
+                <span class="dropdown-desc">Pursuit visuals, crane/pump staging, and look-ahead clash resolution.</span>
+              </a>
+              <a href="#audiences" class="dropdown-link">
+                <span class="dropdown-title">Real Estate Developers &amp; Owners' Reps</span>
+                <span class="dropdown-desc">Independent GMP scope audits, parcel feasibility, and source-of-truth governance.</span>
+              </a>
+              <a href="#audiences" class="dropdown-link">
+                <span class="dropdown-title">Custom Residential &amp; ConTech Startups</span>
+                <span class="dropdown-desc">Tight-lot logistics planning and field-grounded spatial/AI system architecture.</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="nav-item"><a href="#proof" class="nav-link">Case Proof</a></li>
+          <li class="nav-item"><a href="#stack" class="nav-link">Architecture</a></li>
+          <li class="nav-item"><a href="#engagements" class="nav-link">Engagements</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary">Request Workflow Audit &rarr;</a>
+        <button class="mobile-toggle" id="mobile-menu-btn" type="button" aria-label="Toggle Menu">MENU</button>
       </div>
-      <ol class="hero-scene__beats" aria-label="What the model shows">
-        <li class="hero-scene__beat">See the sequence</li>
-        <li class="hero-scene__beat">Test the logistics</li>
-        <li class="hero-scene__beat">Decide sooner</li>
-      </ol>
     </div>
-  </section>
+  </header>
 
-  <!-- the clinic hero (layout A): the clinic's frame turns behind; CLIENT FILE film assets/video/tower-4d.mp4 behind the play button -->
-  <section class="hero hero--film hero--clinic" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__media hero__fill" data-model="assets/model/clinic.glb" data-model-interact="none" data-model-lazy data-model-gate="(min-width: 640px) and (prefers-reduced-motion: no-preference)" data-model-offset="0.24 -0.05" data-model-offset-tall="0 -0.2" data-model-fit="1.12">
-        <div class="clinic-still" role="img" aria-label="The steel frame of a two-storey medical clinic, modelled by ScopeHound from its structural drawings"></div>
-        <div class="model__canvas"><canvas aria-hidden="true"></canvas></div>
-        <div class="clinic-tools">
-          <a class="glass glass-btn" href="model.html">Explore the 3D model</a>
-          <button class="glass glass-btn" type="button" data-model-turn aria-pressed="false" hidden>Pause turning</button>
-        </div>
-        <div class="hero__over">
-          <div class="glass">
-            <h1 id="hero-h">4D logistics models for contractors</h1>
-            <p class="hero__lead">We build a 4D model of your site and link it to the schedule you already run. Starting at $1,900.</p>
-            <div class="btn-row"><a class="btn btn--primary" href="#contact">Book a call</a></div>
+  <main id="main-content">
+    <!-- HERO: PARAMETRIC CLARITY + TRUNK TOOLS 3D POINT CLOUD & TOWER CRANE -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">ScopeHound Engineering &amp; Project Controls</span>
+          <h1 class="hero-headline">
+            From Precon Schedule
+            <span class="accent">To Field Execution.</span>
+          </h1>
+          <p class="hero-statement">
+            We turn complex schedules, drawings, and multi-trade bids into 4D site logistics models and human-verified project controls.
+          </p>
+          <p class="hero-subcopy">
+            Built by commercial project managers and field superintendents. ScopeHound exposes crane conflicts, haul bottlenecks, and bid scope gaps before crews mobilize, aligning contractors, developers, owners' reps, and project teams around a single operational record.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn btn-primary">Start a Project Scoping Call &rarr;</a>
+            <a href="#operations-sim" class="btn btn-ghost">Explore 6-Trade Simulator &darr;</a>
+            <button type="button" class="btn btn-ghost" data-film-src="assets/video/tower-4d.mp4" data-film-poster="assets/img/poster-tower.jpg" data-film-title="MULTIFAMILY TOWER 4D LOGISTICS FILM (2:20)">Watch Tower Film (2:20) &#9654;</button>
           </div>
-          <div class="glass" style="border-radius:999px;padding:6px 6px 6px 6px">
-          <button class="ly-play" type="button" data-film="assets/video/tower-4d.mp4">
-            <span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
-            <span class="ly-play__label">Play the film<small>Multifamily tower, 2:20</small></span>
-          </button>
+          <a href="#contact" class="diagnostic-link">
+            Not sure where the bottleneck sits? Begin with a 20-minute Precon &amp; Logistics Check &rarr;
+          </a>
+        </div>
+
+        <!-- 3D Point-Cloud & Crane Wireframe Viewport -->
+        <div class="cad-viewport" aria-label="Interactive 3D construction tower crane and 4D site logistics wireframe">
+          <div class="viewport-topbar">
+            <span class="viewport-badge">SITELOGIX 4D // 9-STORY TOWER + CRANE SLEW</span>
+            <div class="viewport-controls">
+              <button type="button" class="hud-btn" id="hud-btn-sequence">REPLAY 4D</button>
+              <button type="button" class="hud-btn active" id="hud-btn-radius">CRANE RADIUS</button>
+              <button type="button" class="hud-btn" id="hud-btn-cloud">POINT CLOUD</button>
+            </div>
+          </div>
+          <canvas id="hero-cad-canvas"></canvas>
+          <div class="viewport-hud-bottom">
+            <span><span class="hud-live-dot"></span>PARCEL 469 &times; 306 FT &middot; 10-FT GRID</span>
+            <span>ASSEMBLY <strong id="hero-assembly-pct" style="color:#f5a623;">100%</strong></span>
           </div>
         </div>
       </div>
-    </div></div>
-  </section>
+    </section>
 
-  <section class="section" id="services" aria-labelledby="services-h" style="--h: 1">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="services-h">Two services, one clear price</h2>
-          <p>Each service starts at a fixed price. Larger work is quoted after a call.</p>
+    <!-- HARD OPERATIONAL METRICS STRIP -->
+    <section class="metrics-strip" aria-label="Operational Benchmarks">
+      <div class="container metrics-grid">
+        <div class="metric-cell">
+          <div class="metric-val">$71<span>M+</span></div>
+          <div class="metric-label">Commercial, institutional, and occupied builds managed across field and office</div>
         </div>
-        <ul class="rows">
-          <li><span class="rows__name">4D logistics model</span><p>Linked to your P6 or Microsoft Project schedule, with a short film.</p><span class="rows__value">from $1,900</span></li>
-          <li><span class="rows__name">Drone scan-to-model</span><p>Your site captured by drone, delivered as a registered point cloud and model.</p><span class="rows__value">from $1,900</span></li>
-          <li><span class="rows__name">Custom work</span><p>Bigger schedules, larger sites, several phases.</p><span class="rows__value">Quoted</span></li>
-        </ul>
-        <div class="btn-row"><a class="link" href="pricing.html">See the pricing</a></div>
-      </div>
-      <figure class="frame frame--photo frame--split shot span-6 start-7">
-        <img class="frame__img" src="assets/img/still-tower.jpg" srcset="assets/img/still-tower-720.jpg 720w, assets/img/still-tower.jpg 1018w" sizes="(max-width: 1023px) 100vw, 60vw" width="1018" height="763" alt="The finished multifamily tower in the 4D viewer, above its schedule timeline" loading="lazy" decoding="async">
-      </figure>
-    </div>
-  </section>
-
-  <!-- pinned-chapters (references/moments.md): the section is the host, two screens tall (--h: 2) -->
-  <section class="section" id="story" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="story-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="story-h">How a model is built</h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>Read the schedule</h3>
-            <p>We start from the Gantt you already run. On this office fit-out, 291 schedule lines became eight sequences on one floor.</p>
-            <figure class="mo-pc__visual"><img src="assets/img/still-fitout.jpg" width="653" height="490" alt="An office floor plate in 3D with its build sequences labelled by area" loading="lazy" decoding="async"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Lay out the site logistics</h3>
-            <p>Fences, gates, trailers and truck routes go on a 10-foot grid in SiteLogix, the planner we built.</p>
-            <figure class="mo-pc__visual"><img src="assets/img/still-planner.jpg" srcset="assets/img/still-planner-720.jpg 720w, assets/img/still-planner.jpg 1280w" sizes="(max-width: 1023px) 100vw, 60vw" width="1280" height="960" alt="A site in the SiteLogix planner with its perimeter fence, silt fence and dumpster placed" loading="lazy" decoding="async"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Model the cranes</h3>
-            <p>Each crane and pump gets its working radius, load path and keep-out zone before the first pick.</p>
-            <figure class="mo-pc__visual"><img src="assets/img/still-crane.jpg" srcset="assets/img/still-crane-720.jpg 720w, assets/img/still-crane.jpg 1018w" sizes="(max-width: 1023px) 100vw, 60vw" width="1018" height="763" alt="A tower crane mast beside the tower's facade, with a keep-out zone hatched on the ground" loading="lazy" decoding="async"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Run the model by date</h3>
-            <p>The model plays day by day against the schedule, so you see when a haul truck and a delivery meet at one gate.</p>
-            <figure class="mo-pc__visual"><img src="assets/img/still-phases.jpg" srcset="assets/img/still-phases-720.jpg 720w, assets/img/still-phases.jpg 1123w" sizes="(max-width: 1023px) 100vw, 60vw" width="1123" height="842" alt="A haul truck at the wheel wash beside the site road, office trailer and light tower" loading="lazy" decoding="async"></figure>
-          </li>
-        </ol>
-      </div>
-      <div class="mo-pc__visuals frame"></div>
-    </div>
-  </section>
-
-  <!-- CLIENT FILE fit-out film: assets/video/4d-build-out.mp4 (1280x720, 1:22) and assets/img/poster-fitout.jpg -->
-  <section class="section" id="fitout" aria-labelledby="fitout-h" style="--h: 1">
-    <div class="wrap">
-      <div class="grid">
-        <div class="section-head span-6">
-          <h2 id="fitout-h">Office fit-out, 15th floor</h2>
-          <p>25,000 sq ft of commercial space on the 15th floor of a Boston high-rise, built out while the rest of the building stayed occupied. Modelled from its own schedule dates.</p>
+        <div class="metric-cell">
+          <div class="metric-val">2,834<span>+</span></div>
+          <div class="metric-label">Standardized schedule benchmark activities audited across 631 historical schedules</div>
         </div>
-        <dl class="stats span-6">
-          <div><dt>Schedule lines</dt><dd class="t-stat">291</dd></div>
-          <div><dt>Build sequences</dt><dd class="t-stat">8</dd></div>
-          <div><dt>Work days</dt><dd class="t-stat">90</dd></div>
-        </dl>
-      </div>
-      <figure class="frame frame--photo film fit-screen">
-        <video class="frame__img" controls playsinline preload="none" poster="assets/img/poster-fitout.jpg" aria-label="Film: the office fit-out built in sequence, 1 minute 22 seconds"><source src="assets/video/4d-build-out.mp4" type="video/mp4"></video>
-      </figure>
-    </div>
-  </section>
-
-  <!-- word-highlight: one statement of 12 to 40 words in its own section, one strong phrase -->
-  <section class="section statement" id="offer" data-moment="word-highlight" aria-label="What we do" style="--h: 1">
-    <div class="wrap">
-      <p class="t-label">What we do</p>
-      <p class="mo-wh__text">We turn a construction schedule into a model you can watch. Pick one hard lift, every truck and soil move, or abatement and demolition by phase, and see <strong>the site by date</strong> before the crew arrives.</p>
-    </div>
-  </section>
-
-  <!-- CLIENT FILE site film: assets/video/sitelogix-sequence.mp4 (1280x720, 2:00) and assets/img/poster-sitelogix.jpg -->
-  <section class="section" id="site" aria-labelledby="site-h" style="--h: 1">
-    <div class="wrap">
-      <div class="grid">
-        <div class="section-head span-6">
-          <h2 id="site-h">A site model in five phases</h2>
-          <p>Pre-construction, excavation, superstructure, enclosure and site work, each with its fences, gates and equipment.</p>
+        <div class="metric-cell">
+          <div class="metric-val">13<span>-Trade</span></div>
+          <div class="metric-label">Normalized master bid-leveling framework catching vendor exclusions pre-award</div>
         </div>
-        <dl class="stats span-6">
-          <div><dt>Phases</dt><dd class="t-stat">5</dd></div>
-          <div><dt>Parcel, in feet</dt><dd class="t-stat">469 × 306</dd></div>
-          <div><dt>Feet a grid square</dt><dd class="t-stat">10</dd></div>
-        </dl>
-      </div>
-      <figure class="frame frame--photo film fit-screen">
-        <video class="frame__img" controls playsinline preload="none" poster="assets/img/poster-sitelogix.jpg" aria-label="Film: a site's logistics through five phases, 2 minutes"><source src="assets/video/sitelogix-sequence.mp4" type="video/mp4"></video>
-      </figure>
-    </div>
-  </section>
-
-  <!-- CLIENT FILES planner films: assets/video/planner.mp4 (1610x600, 4:46), assets/video/planner-precon.mp4 (2:18) and
-       assets/video/planner-superstructure.mp4 (1:07), with their posters in assets/img -->
-  <section class="section g2" id="planner" aria-labelledby="planner-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="planner-h">SiteLogix, the planner we built</h2>
-          <p>Place fences, gates, cranes and trucks on the site phase by phase, then export the film.</p>
+        <div class="metric-cell">
+          <div class="metric-val">10<span>-Foot</span></div>
+          <div class="metric-label">Proprietary SiteLogix spatial coordinate grid for crane, gate, and haul verification</div>
         </div>
-        <figure class="frame frame--photo frame--stage film film--wide">
-          <video class="frame__img" controls playsinline preload="none" poster="assets/img/poster-planner.jpg" aria-label="Film: a walk through the SiteLogix planner, 4 minutes 46 seconds"><source src="assets/video/planner.mp4" type="video/mp4"></video>
-        </figure>
       </div>
-      <div class="grid grid--top">
-        <figure class="frame frame--photo film film--session span-6">
-          <video class="frame__img" controls playsinline preload="none" poster="assets/img/poster-precon.jpg" aria-label="Film: laying out a site before construction in the planner, 2 minutes 18 seconds"><source src="assets/video/planner-precon.mp4" type="video/mp4"></video>
-        </figure>
-        <figure class="frame frame--photo film film--session span-6">
-          <video class="frame__img" controls playsinline preload="none" poster="assets/img/poster-superstructure.jpg" aria-label="Film: a tower crane set over a rising frame in the planner, 1 minute 7 seconds"><source src="assets/video/planner-superstructure.mp4" type="video/mp4"></video>
-        </figure>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="stack" aria-labelledby="stack-h" style="--h: 1">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="stack-h">Tools behind each model</h2>
-          <p>Two skills we wrote ourselves, and four programs.</p>
+    <!-- 3 CORE CAPABILITY PILLARS (PARAMETRIC 3-COLUMN GRID) -->
+    <section class="section" id="capabilities"><span id="services"></span><span id="story"></span>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 // Core Capabilities</span>
+            <h2 class="section-title">Three disciplines. One source of truth.</h2>
+          </div>
+          <p class="section-lead">
+            Every engagement targets the exact failure points where commercial and residential projects lose margin: unverified site logistics, unclouded scope gaps, and fragmented document handoffs.
+          </p>
         </div>
-        <ul class="rows">
-          <li><span class="rows__name">Site Logistics Planner</span><span class="rows__value">Our skill</span></li>
-          <li><span class="rows__name">Sequencer</span><span class="rows__value">Our skill</span></li>
-          <li><span class="rows__name">Shapr3D</span><span class="rows__value">CAD modelling</span></li>
-          <li><span class="rows__name">Blender</span><span class="rows__value">3D rendering</span></li>
-          <li><span class="rows__name">Tumult Hype</span><span class="rows__value">Animation</span></li>
-          <li><span class="rows__name">GitHub</span><span class="rows__value">Version control</span></li>
-        </ul>
-      </div>
-      <!-- the page's one diagram, held still (a service page) -->
-      <div class="panel stack-dg span-6 start-7"><div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "ground": "none", "motion": {"pulse": "none"}, "alt": "Two skills of our own, Site Logistics Planner and Sequencer, and four programs, Shapr3D, Blender, Tumult Hype and GitHub, feed one 4D model.", "sources": [{"label": "Site Logistics Planner", "icon": "ui:map"}, {"label": "Sequencer", "icon": "ui:chart-gantt"}, {"label": "Shapr3D", "icon": "ui:box"}, {"label": "Blender", "icon": "blender"}, {"label": "Tumult Hype", "icon": "ui:clapperboard"}, {"label": "GitHub", "icon": "github"}], "target": {"label": "4D model"}}</script></div></div>
-    </div>
-  </section>
 
-  <section class="section g2m" id="contact" aria-labelledby="book-h" style="--h: 1">
-    <div class="wrap grid grid--top">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="book-h">Book a call about your project</h2>
-          <p>Tell us the project and the schedule software you run it in.</p>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-index">PILLAR 01 // SPATIAL SIMULATION</div>
+              <h3 class="pillar-title">4D Site Logistics &amp; Sequencing</h3>
+              <p class="pillar-copy">
+                We link your existing P6 or MS Project schedule directly to a 4D spatial model on a 10-foot coordinate grid so teams spot gate collisions, crane radius limits, and laydown pinch points weeks ahead.
+              </p>
+            </div>
+            <ul class="pillar-list">
+              <li>Tower &amp; mobile crane radius, pick paths &amp; keep-out zones</li>
+              <li>Mass excavation benches, shoring &amp; wheel-wash haul loops</li>
+              <li>Occupied campus abatement &amp; clean-egress phasing</li>
+              <li>Interactive browser walkthroughs &amp; pursuit films</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-index">PILLAR 02 // PRECONSTRUCTION</div>
+              <h3 class="pillar-title">GMP &amp; Multi-Trade Bid Leveling</h3>
+              <p class="pillar-copy">
+                Structured scope normalization across complex pursuits. We cross-check subcontractor proposals against drawings, specs, and historical schedule durations before contracts are locked.
+              </p>
+            </div>
+            <ul class="pillar-list">
+              <li>13-trade normalized scope leveling &amp; gap detection</li>
+              <li>Duration stress-testing against 2,834 benchmark activities</li>
+              <li>Early coordination gap &amp; long-lead procurement logs</li>
+              <li>Owner-ready GMP backup &amp; risk-mitigation narratives</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-index">PILLAR 03 // SYSTEMS &amp; GOVERNANCE</div>
+              <h3 class="pillar-title">Human-Verified Project Controls</h3>
+              <p class="pillar-copy">
+                Practical automation connecting Procore, Sage 300, Microsoft 365, and Airtable. Automated agents surface drawing revisions and RFI impacts early while keeping experienced humans in final control.
+              </p>
+            </div>
+            <ul class="pillar-list">
+              <li>Traceable RFI, submittal &amp; bulletin impact mapping</li>
+              <li>Structured closeout &amp; Certificate of Occupancy trackers</li>
+              <li>Integrated FAA Part 107 volumetric progress verification</li>
+              <li>Mandatory human-in-the-loop sign-off before execution</li>
+            </ul>
+          </article>
         </div>
-        <ul class="rows bring">
-          <li><span class="rows__name"><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2m10-6V2m0 20v-4"/></svg>Scope</span><p>The activity or sequence you want modelled.</p></li>
-          <li><span class="rows__name"><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Zm-6.8-2.8l2-2m-5-1l2-2m-5-1l2-2m7 11l2-2"/></svg>Drawings</span><p>A site plan, or the floor plans.</p></li>
-          <li><span class="rows__name"><svg class="ic ic-svg ic-24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h8m-6 10h6M3 3v16a2 2 0 0 0 2 2h16M8 11h7"/></svg>Schedule</span><p>An export from the software you run.</p></li>
-        </ul>
       </div>
-      <div class="span-6 start-7">
-        <form class="form" action="mailto:hello@scopehound.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Your call request is in." novalidate>
-          <div class="field"><label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-            <p class="field__error" id="f-name-err" hidden>Write your name.</p></div>
-          <div class="field"><label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
-            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
-          <div class="field"><label for="f-company">Company</label>
-            <input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="f-company-err">
-            <p class="field__error" id="f-company-err" hidden>Write the company you work for.</p></div>
-          <div class="field"><label for="f-software">Schedule software</label>
-            <input id="f-software" name="software" type="text" autocomplete="off" required aria-describedby="f-software-err">
-            <p class="field__error" id="f-software-err" hidden>Write the schedule software you use, like P6 or MS Project.</p></div>
-          <div class="field field--full"><label for="f-scope">Scope</label>
-            <select id="f-scope" name="scope" required aria-describedby="f-scope-err">
-              <option value="">Choose a scope</option>
-              <option>4D logistics model</option>
-              <option>Drone scan-to-model</option>
-              <option>Custom work</option>
-              <option>Not sure yet</option>
+    </section>
+
+    <!-- INTERACTIVE 6-ACTIVITY CONSTRUCTION OPERATIONS SIMULATOR -->
+    <section class="section" id="operations-sim"><span id="site"></span>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 // Interactive Operations Lab</span>
+            <h2 class="section-title">Every major construction phase, verified by date.</h2>
+          </div>
+          <p class="section-lead">
+            Select any trade phase below and scrub the 90-day timeline to inspect how ScopeHound models field clearances, haul gates, crane envelopes, and interior trade trains.
+          </p>
+        </div>
+
+        <div class="ops-lab-shell">
+          <div class="ops-tabs" role="tablist" aria-label="Construction Phases">
+            <button type="button" class="ops-tab active">01 &middot; Abatement &amp; Demo</button>
+            <button type="button" class="ops-tab">02 &middot; Mass Excavation</button>
+            <button type="button" class="ops-tab">03 &middot; Crane Radius</button>
+            <button type="button" class="ops-tab">04 &middot; Concrete Pours</button>
+            <button type="button" class="ops-tab">05 &middot; Superstructure</button>
+            <button type="button" class="ops-tab">06 &middot; Fit-Out &amp; MEP</button>
+          </div>
+
+          <div class="ops-stage">
+            <div class="ops-canvas-wrap">
+              <canvas id="ops-blueprint-canvas" aria-label="Interactive CAD schematic simulation"></canvas>
+              <div class="ops-scrubber-bar">
+                <button type="button" class="hud-btn active" id="ops-play-btn">PAUSE</button>
+                <span id="ops-day-readout">DAY 38 / 90</span>
+                <input type="range" id="ops-day-slider" min="1" max="90" value="38" aria-label="Schedule Day Scrubber">
+                <span class="mono-tag">10-FT GRID</span>
+              </div>
+            </div>
+
+            <aside class="ops-telemetry" aria-live="polite">
+              <div>
+                <div class="telemetry-sheet" id="tel-sheet">SHEET DEM-101 &middot; OCCUPIED WING SEPARATION</div>
+                <h3 class="telemetry-title" id="tel-title">Abatement &amp; Selective Demolition</h3>
+                <p class="telemetry-desc" id="tel-desc">
+                  Models containment partitions, negative-air exhaust routing, dedicated debris chutes, and zero-cross-traffic resident/staff egress before demolition crews mobilize.
+                </p>
+              </div>
+
+              <div class="telemetry-kv-grid" id="tel-kv"></div>
+
+              <div class="clash-callout">
+                <div class="clash-callout-label">Risk Mitigated Pre-Mobilization</div>
+                <div class="clash-callout-text" id="tel-clash">
+                  Caught debris container swing blocking active campus fire lane during Phase 2 curtain drop.
+                </div>
+              </div>
+
+              <div class="mono-tag" id="tel-buyers">BUILT FOR: GCs &middot; Institutional Owners' Reps &middot; Developers</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECTED PROJECT CONTROLS CONSTELLATION (TRUNK TOOLS CORTEX GRAPH STYLE) -->
+    <section class="section" id="controls">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">03 // Connected Project Intelligence</span>
+            <h2 class="section-title">When one line moves, see every trade it touches.</h2>
+          </div>
+          <p class="section-lead">
+            Schedules, drawings, bid matrices, and site logistics rarely fail in isolation. ScopeHound maps dependencies across your project record so changes surface early for human verification.
+          </p>
+        </div>
+
+        <div class="constellation-grid">
+          <div class="constellation-canvas-card">
+            <canvas id="constellation-canvas" aria-label="Connected construction project record graph"></canvas>
+          </div>
+
+          <div class="scenario-stack">
+            <button type="button" class="scenario-btn active">
+              <div class="scenario-code">TRIGGER 01 // DRAWING REVISION</div>
+              <div class="scenario-name">A bulletin reroutes Level 3 MEP ductwork</div>
+              <div class="scenario-detail">Traces Bulletin 04 directly to ceiling framing sequences, submittal lead times, and active zone access.</div>
+            </button>
+
+            <button type="button" class="scenario-btn">
+              <div class="scenario-code">TRIGGER 02 // SCHEDULE SHIFT</div>
+              <div class="scenario-name">A critical crane pick slips four workdays</div>
+              <div class="scenario-detail">Tests ripple impact across curtainwall hoist bookings, Gate B truck staging, and municipal street permits.</div>
+            </button>
+
+            <button type="button" class="scenario-btn">
+              <div class="scenario-code">TRIGGER 03 // PRECON BID EXCLUSION</div>
+              <div class="scenario-name">Subcontractor excludes temporary power distribution</div>
+              <div class="scenario-detail">Flags the scope gap between Division 26 proposals and Division 01 site trailer/hoist requirements pre-GMP.</div>
+            </button>
+
+            <button type="button" class="scenario-btn">
+              <div class="scenario-code">TRIGGER 04 // TIGHT-LOT STAGING</div>
+              <div class="scenario-name">Concrete boom pump outrigger encroaches setback</div>
+              <div class="scenario-detail">Cross-checks outrigger bearing pads against latest utility trench records and aerial parcel ortho-baselines.</div>
+            </button>
+
+            <div class="governance-bar" id="governance-readout">
+              <strong>HUMAN-IN-THE-LOOP VERIFIED //</strong> GATE: Bulletin 04 MEP reroute cross-checked against Level 3 ceiling schedule and 4D zone access -&gt; Flagged for PM sign-off.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIENCE MATRIX: TAILORED VALUE FOR ALL 6 STAKEHOLDER GROUPS -->
+    <section class="section" id="audiences">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">04 // Stakeholder Alignment</span>
+            <h2 class="section-title">Engineered for every seat at the table.</h2>
+          </div>
+          <p class="section-lead">
+            Select your role to see how ScopeHound structures deliverables to protect schedule float, capital budgets, and field execution.
+          </p>
+        </div>
+
+        <div class="audience-tabs" role="tablist">
+          <button type="button" class="aud-tab active">General &amp; Trade Contractors</button>
+          <button type="button" class="aud-tab">Real Estate Developers</button>
+          <button type="button" class="aud-tab">Owners' Representatives</button>
+          <button type="button" class="aud-tab">Custom Residential Builders</button>
+          <button type="button" class="aud-tab">ConTech &amp; AEC Startups</button>
+        </div>
+
+        <div class="audience-panel">
+          <div>
+            <span class="mono-tag">OPERATIONAL OUTCOME</span>
+            <h3 class="aud-headline" id="aud-title" style="margin-top:0.4rem;">General Contractors &amp; Trade Partners</h3>
+            <p class="aud-pain" id="aud-pain">
+              Win competitive pursuits with visual 4D logistics proof and catch gate bottlenecks, crane radius overlaps, and trade stacking before mobilization erodes fee.
+            </p>
+            <a href="#contact" class="btn btn-primary">Scope an Engagement &rarr;</a>
+          </div>
+
+          <div class="aud-deliverables">
+            <h4>Primary Deliverables</h4>
+            <ul id="aud-list">
+              <li>P6 &amp; MS Project schedule conversion into day-by-day 4D site simulations</li>
+              <li>Tower &amp; mobile crane working radius, load path, and keep-out studies</li>
+              <li>13-trade bid scope leveling matrices to eliminate subcontractor exclusions</li>
+              <li>Occupied-facility abatement, demolition, and clean-egress phasing plans</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED CASE PROOF (#films / #proof) -->
+    <section class="section" id="proof"><span id="fitout"></span><span id="planner"></span>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">05 // Field-Tested Proof</span>
+            <h2 class="section-title">Representative builds and systems benchmarks.</h2>
+          </div>
+          <p class="section-lead">
+            Grounded in hands-on commercial preconstruction, site superintendency, and project controls across the Northeast.
+          </p>
+        </div>
+
+        <div class="cases-grid" id="films">
+          <article class="case-card">
+            <div>
+              <div class="case-media">
+                <video controls preload="metadata" poster="assets/img/poster-fitout.jpg" data-repo-film="4d-build-out">
+                  <source src="assets/video/4d-build-out.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="case-meta">
+                <span>HIGH-RISE INTERIOR FIT-OUT &middot; BOSTON</span>
+                <span>4D SEQUENCE</span>
+              </div>
+              <h3 class="case-title">15th-Floor Commercial Fit-Out Sequencing</h3>
+              <p class="case-body">
+                Converted an active 291-line master schedule into eight distinct spatial build zones on a constrained high-rise floor plate, synchronizing freight-elevator deliveries and overhead MEP rough-in.
+              </p>
+            </div>
+            <div class="case-stats">
+              <div>
+                <div class="case-stat-num">291</div>
+                <div class="case-stat-lbl">Schedule lines linked</div>
+              </div>
+              <div>
+                <div class="case-stat-num">8 Zones</div>
+                <div class="case-stat-lbl">Spatial trade trains</div>
+              </div>
+              <div>
+                <div class="case-stat-num">90 Days</div>
+                <div class="case-stat-lbl">Verified build window</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <div class="case-media">
+                <video controls preload="metadata" poster="assets/img/poster-tower.jpg" data-repo-film="tower-4d">
+                  <source src="assets/video/tower-4d.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="case-meta">
+                <span>URBAN PARCEL DEVELOPMENT</span>
+                <span>SITELOGIX 10-FT GRID</span>
+              </div>
+              <h3 class="case-title">Five-Phase Full-Parcel Tower Logistics</h3>
+              <p class="case-body">
+                Modeled preconstruction, mass excavation, superstructure crane radius, exterior enclosure, and final sitework across a 469 by 306 foot parcel to resolve gate and wheel-wash conflicts.
+              </p>
+            </div>
+            <div class="case-stats">
+              <div>
+                <div class="case-stat-num">5 Phases</div>
+                <div class="case-stat-lbl">End-to-end site model</div>
+              </div>
+              <div>
+                <div class="case-stat-num">469&times;306</div>
+                <div class="case-stat-lbl">Parcel footprint (ft)</div>
+              </div>
+              <div>
+                <div class="case-stat-num">10-Ft</div>
+                <div class="case-stat-lbl">Coordinate resolution</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span>OCCUPIED CAMPUS RESTORATION &middot; CT</span>
+                <span>FIELD TO CLOSEOUT</span>
+              </div>
+              <h3 class="case-title">Occupied Residential Campus Turnaround</h3>
+              <p class="case-body">
+                Directed field phasing, life-safety separation, and source-of-truth closeout records on an active residential campus, advancing from substantial completion to municipal Certificate of Occupancy in nine days.
+              </p>
+            </div>
+            <div class="case-stats">
+              <div>
+                <div class="case-stat-num">9 Days</div>
+                <div class="case-stat-lbl">Substantial to City CO</div>
+              </div>
+              <div>
+                <div class="case-stat-num">Zero</div>
+                <div class="case-stat-lbl">Occupied disruptions</div>
+              </div>
+              <div>
+                <div class="case-stat-num">100%</div>
+                <div class="case-stat-lbl">Traceable closeout log</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span>COMMERCIAL PRECONSTRUCTION</span>
+                <span>GMP &amp; SCHEDULE DATA</span>
+              </div>
+              <h3 class="case-title">Multi-Pursuit GMP &amp; Schedule Benchmark Engine</h3>
+              <p class="case-body">
+                Engineered a 13-trade Master Bid Scope Leveling system alongside a standardized Schedule History Library drawn from 631 past schedules to validate durations across $25.1M in pursuits.
+              </p>
+            </div>
+            <div class="case-stats">
+              <div>
+                <div class="case-stat-num">$25.1M</div>
+                <div class="case-stat-lbl">Co-built GMP pursuits</div>
+              </div>
+              <div>
+                <div class="case-stat-num">631</div>
+                <div class="case-stat-lbl">Schedules indexed</div>
+              </div>
+              <div>
+                <div class="case-stat-num">13 Trades</div>
+                <div class="case-stat-lbl">Standardized matrices</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="film-reel-strip" aria-label="SiteLogix Engine Clips">
+          <div class="film-mini-card">
+            <video muted loop playsinline preload="metadata" poster="assets/img/poster-precon.jpg" data-repo-film="planner-precon" onmouseover="this.play()" onmouseout="this.pause()">
+              <source src="assets/video/planner-precon.mp4" type="video/mp4">
+            </video>
+            <div class="film-mini-title">01 // PRECON PERIMETER &amp; GATES</div>
+          </div>
+          <div class="film-mini-card">
+            <video muted loop playsinline preload="metadata" poster="assets/img/poster-superstructure.jpg" data-repo-film="planner-superstructure" onmouseover="this.play()" onmouseout="this.pause()">
+              <source src="assets/video/planner-superstructure.mp4" type="video/mp4">
+            </video>
+            <div class="film-mini-title">02 // SUPERSTRUCTURE CRANE &amp; HOIST</div>
+          </div>
+          <div class="film-mini-card">
+            <video muted loop playsinline preload="metadata" poster="assets/img/poster-sitelogix.jpg" data-repo-film="sitelogix-sequence" onmouseover="this.play()" onmouseout="this.pause()">
+              <source src="assets/video/sitelogix-sequence.mp4" type="video/mp4">
+            </video>
+            <div class="film-mini-title">03 // SITELOGIX PHASE SEQUENCER</div>
+          </div>
+          <div class="film-mini-card">
+            <video muted loop playsinline preload="metadata" poster="assets/media/sitelogix-poster.jpg" data-repo-film="sitelogix-preview" onmouseover="this.play()" onmouseout="this.pause()">
+              <source src="assets/media/sitelogix-preview.mp4" type="video/mp4">
+            </video>
+            <div class="film-mini-title">04 // 10-FT GRID PLANNER PREVIEW</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTERPRISE SYSTEM ARCHITECTURE (REPLACES LEGACY #stack TOOL LIST, KEEPS #stack ID COMPATIBILITY) -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">06 // System Architecture</span>
+            <h2 class="section-title">Built to sit cleanly on top of what you already run.</h2>
+          </div>
+          <p class="section-lead">
+            No rip-and-replace software migrations. ScopeHound ingests exports from your existing scheduling and project management platforms and returns verified models, matrices, and executive deliverables.
+          </p>
+        </div>
+
+        <div class="arch-layers">
+          <div class="arch-col">
+            <div class="arch-step">LAYER 01 // INGESTION</div>
+            <h3 class="arch-name">Schedule, Cost &amp; Plan Inputs</h3>
+            <p class="arch-desc">Direct parsing of native construction schedules, 2D plan sets, BIM geometry, and subcontractor bid tabs.</p>
+            <div class="arch-chips">
+              <span class="arch-chip">Primavera P6</span>
+              <span class="arch-chip">MS Project</span>
+              <span class="arch-chip">Procore</span>
+              <span class="arch-chip">Sage 300</span>
+              <span class="arch-chip">Revit / Navisworks</span>
+              <span class="arch-chip">Bluebeam PDF</span>
+            </div>
+          </div>
+
+          <div class="arch-col">
+            <div class="arch-step">LAYER 02 // SPATIAL ENGINE</div>
+            <h3 class="arch-name">SiteLogix &amp; 4D Sequencer</h3>
+            <p class="arch-desc">Proprietary 10-foot grid logistics engine pairing 3D crane, excavation, and haul geometry with live schedule dates.</p>
+            <div class="arch-chips">
+              <span class="arch-chip">SiteLogix Grid Engine</span>
+              <span class="arch-chip">4D Sequencer</span>
+              <span class="arch-chip">Crane Envelope Solver</span>
+              <span class="arch-chip">FAA Part 107 Ortho</span>
+              <span class="arch-chip">360 Reality Capture</span>
+            </div>
+          </div>
+
+          <div class="arch-col">
+            <div class="arch-step">LAYER 03 // INTELLIGENCE</div>
+            <h3 class="arch-name">Deterministic Controls &amp; AI</h3>
+            <p class="arch-desc">Structured Python and LLM extraction pipelines auditing scope exclusions, RFI impacts, and schedule variances.</p>
+            <div class="arch-chips">
+              <span class="arch-chip">Python Validation</span>
+              <span class="arch-chip">LLM Document APIs</span>
+              <span class="arch-chip">Microsoft 365 / SharePoint</span>
+              <span class="arch-chip">Airtable / Power BI</span>
+            </div>
+          </div>
+
+          <div class="arch-col">
+            <div class="arch-step">LAYER 04 // GOVERNANCE</div>
+            <h3 class="arch-name">Human-Verified Deliverables</h3>
+            <p class="arch-desc">Every conflict flag, leveled bid tab, and 4D sequence passes experienced PM review before reaching your team.</p>
+            <div class="arch-chips">
+              <span class="arch-chip">Interactive 4D Viewer</span>
+              <span class="arch-chip">Pursuit &amp; Board Films</span>
+              <span class="arch-chip">Leveled GMP Workbooks</span>
+              <span class="arch-chip">Source-Cited Audit Logs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMERCIAL ENGAGEMENT MODELS (HIGH-VALUE POSITIONING, NO $2K ANCHOR) -->
+    <section class="section" id="engagements">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">07 // Engagement Models</span>
+            <h2 class="section-title">Structured around project risk and operational ROI.</h2>
+          </div>
+          <p class="section-lead">
+            Engage ScopeHound for a high-stakes pursuit, retain us across multi-phase site execution, or commission custom workflow infrastructure for your organization.
+          </p>
+        </div>
+
+        <div class="tiers-grid" id="pricing">
+          <article class="tier-card">
+            <div>
+              <span class="tier-tag">MODEL 01 // PURSUIT &amp; MOBILIZATION</span>
+              <h3 class="tier-name">Full-Sequence 4D &amp; Precon Package</h3>
+              <p class="tier-desc">
+                For competitive GC proposals, developer feasibility reviews, or complex site mobilizations requiring visual proof and scope certainty.
+              </p>
+              <ul class="tier-specs">
+                <li>Schedule-linked 4D site logistics &amp; crane radius simulation</li>
+                <li>Haul route, gate conflict, and laydown phasing drawings</li>
+                <li>Optional 13-trade bid scope leveling &amp; schedule audit</li>
+                <li>Executive film &amp; interactive walkthrough for stakeholder sign-off</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-ghost">Scope a Project Package &rarr;</a>
+          </article>
+
+          <article class="tier-card featured">
+            <div>
+              <span class="tier-tag">MODEL 02 // ACTIVE EXECUTION RETAINER</span>
+              <h3 class="tier-name">Phased Project Controls &amp; 4D Governance</h3>
+              <p class="tier-desc">
+                Ongoing operational partnership for occupied renovations, abatement/demolition programs, and multi-phase commercial or residential developments.
+              </p>
+              <ul class="tier-specs">
+                <li>Weekly or bi-weekly 4D model updates synced to live schedule shifts</li>
+                <li>Integrated FAA Part 107 aerial volumetric &amp; progress verification</li>
+                <li>Source-of-truth RFI, submittal, and change-impact tracking</li>
+                <li>Dedicated coordination support for owners' reps, GCs, and field leads</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-primary">Discuss Retained Advisory &rarr;</a>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <span class="tier-tag">MODEL 03 // SYSTEMS ARCHITECTURE</span>
+              <h3 class="tier-name">Custom Workflows &amp; Spatial Pipelines</h3>
+              <p class="tier-desc">
+                For growing contractors, developers, and ConTech startups building repeatable internal automation without sacrificing field reliability.
+              </p>
+              <ul class="tier-specs">
+                <li>Custom bid-leveling, RFI triage, and closeout pipelines (M365 / Procore)</li>
+                <li>Human-in-the-loop AI governance with strict source traceability</li>
+                <li>Bespoke SiteLogix spatial planning &amp; schedule-benchmark tooling</li>
+                <li>Team onboarding grounded in real superintendent and PM workflows</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-ghost">Architect a Custom System &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXECUTIVE PROJECT INTAKE (#contact) -->
+    <section class="section" id="contact">
+      <div class="container intake-grid">
+        <div>
+          <span class="eyebrow">08 // Start a Conversation</span>
+          <h2 class="section-title" style="margin-bottom:1rem;">Request a 20-minute Precon &amp; Logistics Audit.</h2>
+          <p class="section-lead">
+            No drawings or schedule exports required for an initial conversation. Share the project stage or operational bottleneck you are solving, and we will map the fastest path to clarity.
+          </p>
+
+          <ol class="intake-checklist">
+            <li><strong>20-Minute Discovery:</strong> Review parcel constraints, pursuit timeline, or workflow friction.</li>
+            <li><strong>Fixed-Scope Proposal:</strong> Clear deliverables, schedule milestones, and human-verification gates within 24 hours.</li>
+            <li><strong>Rapid Ingestion:</strong> We work directly from your native P6, MS Project, PDF plans, or Procore exports.</li>
+          </ol>
+        </div>
+
+        <form class="intake-form" id="scopehound-intake-form" action="mailto:luke@scope-hound.com" method="post" enctype="text/plain" data-endpoint="">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-name">Name</label>
+              <input class="form-control" id="f-name" name="name" type="text" placeholder="Alex Mercer" required>
+            </div>
+            <div class="form-group">
+              <label for="f-email">Work Email</label>
+              <input class="form-control" id="f-email" name="email" type="email" placeholder="amercer@firm.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-company">Company</label>
+              <input class="form-control" id="f-company" name="company" type="text" placeholder="Organization name" required>
+            </div>
+            <div class="form-group">
+              <label for="f-role">Organization Type</label>
+              <select class="form-control" id="f-role" name="organization_type">
+                <option value="gc">General / Specialty Contractor</option>
+                <option value="developer">Real Estate Developer</option>
+                <option value="owners-rep">Owner's Representative</option>
+                <option value="residential">Custom Residential Builder</option>
+                <option value="startup">ConTech / AEC Startup</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-focus">Primary Focus</label>
+            <select class="form-control" id="f-focus" name="focus">
+              <option value="4d-logistics">Full-Sequence 4D Logistics &amp; Crane / Haul Study</option>
+              <option value="precon-gmp">Preconstruction GMP &amp; Multi-Trade Bid Leveling</option>
+              <option value="retained-controls">Retained Phased Controls &amp; Weekly 4D Governance</option>
+              <option value="custom-systems">Custom AI / Procore / M365 Workflow Architecture</option>
+              <option value="audit">20-Minute Precon &amp; Workflow Diagnostic Check</option>
             </select>
-            <p class="field__error" id="f-scope-err" hidden>Choose the scope you have in mind.</p></div>
-          <div class="field field--full"><label for="f-project">Project</label>
-            <textarea id="f-project" name="project" rows="4" required aria-describedby="f-project-err"></textarea>
-            <p class="field__error" id="f-project-err" hidden>Write a line about the project.</p></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Book a call</button></div>
-          <p class="form__status" role="status" data-form-status></p>
+          </div>
+
+          <div class="form-group">
+            <label for="f-notes">Project Context or Timeline</label>
+            <textarea class="form-control" id="f-notes" name="notes" rows="3" placeholder="Brief note on project type, target mobilization, or system goal (drawings optional)."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Request Audit &amp; Scoping Call &rarr;</button>
+          <p id="form-status" class="mono-tag" style="display:none; margin-top:1rem; color:#34d399;"></p>
         </form>
       </div>
-    </div>
-  </section>
-</main>
-<section class="strata" aria-labelledby="strata-h">
-  <div class="strata__head">
-    <h2 id="strata-h">Every project starts in the ground</h2>
-    <p>Before the first pour, the site is a stack of layers. The schedule starts at the bottom and works up.</p>
-  </div>
-  <div class="strata__wrap">
-    <svg viewBox="0 0 1000 420" role="img" aria-labelledby="strata-t strata-d">
-      <title id="strata-t">A section through the ground, drawn in layers</title>
-      <desc id="strata-d">Topsoil, structural fill, gravel base, footing concrete, clay and bedrock, each with its construction role.</desc>
-      <g class="band"><path d="M0 0 Q250 -8 500 0 T1000 0 V70 Q750 78 500 70 T0 70 Z" fill="#5a4630"/><text class="label" x="28" y="42">Topsoil: clearing and grading</text></g>
-      <g class="band"><path d="M0 70 Q250 62 500 70 T1000 70 V130 Q750 138 500 130 T0 130 Z" fill="#8a6d4b"/><text class="label" x="28" y="104">Structural fill: compaction tests</text></g>
-      <g class="band"><path d="M0 130 Q250 122 500 130 T1000 130 V190 Q750 198 500 190 T0 190 Z" fill="#a7906c"/><text class="label" x="28" y="164">Gravel base: pad and road</text></g>
-      <g class="band"><path d="M0 190 Q250 182 500 190 T1000 190 V240 Q750 248 500 240 T0 240 Z" fill="#d9ccb4"/><text class="label" x="28" y="219" style="fill:#2d2319">Footing: the first concrete</text></g>
-      <g class="band"><path d="M0 240 Q250 232 500 240 T1000 240 V320 Q750 328 500 320 T0 320 Z" fill="#6e5d4e"/><text class="label" x="28" y="284">Clay: the geotech report sets the footing</text></g>
-      <g class="band"><path d="M0 320 Q250 312 500 320 T1000 320 V420 H0 Z" fill="#3d3228"/><text class="label" x="28" y="372">Bedrock: the line the schedule starts from</text></g>
-    </svg>
-    <ul class="strata__legend">
-      <li><strong>Read the layers</strong>Each band is a check: clearing, compaction, base, footing.</li>
-      <li><strong>Sequence follows the ground</strong>No activity is scheduled on a layer until the layer below it is accepted.</li>
-    </ul>
-  </div>
-</section>
+    </section>
+  </main>
 
-
-<footer class="footer closing" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Start with one activity</h2><p class="t-lead">A 4D model starts at $1,900.</p></div>
-        <a class="btn btn--primary" href="#contact">Book a call<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+  <!-- FILM LIGHTBOX MODAL -->
+  <div class="film-modal" id="film-modal" role="dialog" aria-modal="true" aria-labelledby="film-modal-title">
+    <div class="film-modal-box">
+      <div class="film-modal-bar">
+        <span id="film-modal-title">MULTIFAMILY TOWER 4D LOGISTICS FILM</span>
+        <button type="button" class="hud-btn active" id="film-modal-close">CLOSE [ESC]</button>
       </div>
-      <div class="close__media"><img src="assets/img/still-finished.jpg" srcset="assets/img/still-finished-720.jpg 720w, assets/img/still-finished.jpg 1280w" sizes="100vw" width="1280" height="720" alt="The finished office floor in the 4D model, every room built and furnished" loading="lazy" decoding="async" style="--pos: 50% 42%"></div>
+      <video id="film-modal-video" controls playsinline></video>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><img src="assets/img/logo-poster.jpg" srcset="assets/img/logo-poster-172.jpg 172w, assets/img/logo-poster.jpg 312w" sizes="86px" width="312" height="160" alt="ScopeHound" loading="lazy" decoding="async"></a>
-          <p class="footer__lede">4D logistics models for contractors.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:0.85rem;">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">
+              <span class="brand-name" style="color:#f3f5f8;">ScopeHound LLC</span>
+              <span class="brand-sub">FAIRFIELD, CT &middot; NYC METRO &middot; NATIONAL</span>
+            </span>
+          </div>
+          <p style="max-width:36ch; line-height:1.6;">
+            4D site logistics simulations, preconstruction bid-leveling intelligence, and human-verified project controls for builders and owners.
+          </p>
         </div>
-        <div class="span-2 footer__col"><h3>Services</h3><ul><li><a href="#services">Scopes of 4D model</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="drones.html">Drone surveys</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Films</h3><ul><li><a href="#fitout">Office fit-out</a></li><li><a href="#site">A site model in five phases</a></li><li><a href="#planner">SiteLogix planner</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Process</h3><ul><li><a href="#story">How a model is built</a></li><li><a href="#stack">Tools behind each model</a></li><li><a href="model.html">3D structural model</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="#contact">Book a call</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <div class="footer__rights">
-          <span>&copy; 2026 Scope Hound LLC</span>
-          <a class="btn btn--secondary btn--sm" href="credits.html">Licensing credits</a>
+
+        <div class="footer-col">
+          <h5>Capabilities</h5>
+          <ul>
+            <li><a href="#capabilities">4D Site Logistics &amp; Cranes</a></li>
+            <li><a href="#capabilities">GMP &amp; 13-Trade Bid Leveling</a></li>
+            <li><a href="#operations-sim">6-Trade Blueprint Simulator</a></li>
+            <li><a href="#controls">Connected Project Controls</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Stakeholders</h5>
+          <ul>
+            <li><a href="#audiences">General Contractors</a></li>
+            <li><a href="#audiences">Real Estate Developers</a></li>
+            <li><a href="#audiences">Owners' Representatives</a></li>
+            <li><a href="#audiences">Residential &amp; Startups</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Engagement</h5>
+          <ul>
+            <li><a href="#proof">Case Benchmarks</a></li>
+            <li><a href="#stack">System Architecture</a></li>
+            <li><a href="#engagements">Engagement Models</a></li>
+            <li><a href="#contact">Request Workflow Audit</a></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </div>
-</footer>
 
-<script>
-(function () {
-  // the logo film plays once on load and again on a click, which also sends the ripple out
-  var logo = document.querySelector('header .nav__logo');
-  var film = logo && logo.querySelector('video');
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // the film's first 1.2 seconds are an empty ground: it starts where the letters come in, so the bar is not left without a logo
-  var from = 1.2;
-  if (film && !still.matches) { film.currentTime = from; var p = film.play(); if (p && p.catch) p.catch(function () {}); }
-  // the flight: the logo opens large over the hero and travels to its resting place, the top left of the header
-  if (logo && !still.matches && window.scrollY === 0) {
-    var flyScale = 3.4;
-    var r0 = logo.getBoundingClientRect();
-    var dx = window.innerWidth / 2 - (r0.left + r0.width / 2);
-    var dy = window.innerHeight * 0.42 - (r0.top + r0.height / 2);
-    logo.classList.add('is-flying');
-    logo.style.transition = 'none';
-    logo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + flyScale + ')';
-    void logo.offsetWidth;
-    logo.style.transition = 'transform 1.8s cubic-bezier(.65,0,.2,1)';
-    logo.style.transform = 'none';
-    setTimeout(function () {
-      logo.classList.remove('is-flying');
-      logo.style.transition = '';
-      logo.style.transform = '';
-    }, 1900);
-  }
-  var play = document.querySelector('.hero--film .ly-play[data-film]');
-  if (play) play.addEventListener('click', function () { var hero = play.closest('.hero'); if (hero) hero.classList.add('is-playing'); });
-  if (logo) logo.addEventListener('click', function () {
-    if (still.matches) return;
-    if (film) { film.currentTime = from; var q = film.play(); if (q && q.catch) q.catch(function () {}); }
-    var r = logo.getBoundingClientRect();
-    for (var i = 0; i < 3; i++) {
-      var ring = document.createElement('span');
-      ring.className = 'radar-ring';
-      ring.setAttribute('aria-hidden', 'true');
-      ring.style.left = (r.left + r.width / 2) + 'px';
-      ring.style.top = (r.top + r.height / 2) + 'px';
-      ring.style.animationDelay = (i * 0.35) + 's';
-      document.body.appendChild(ring);
-      ring.addEventListener('animationend', function () { this.remove(); });
-    }
-  });
-})();
-</script>
-<script src="assets/journey/journey.js"></script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
-<script type="module" src="assets/moments/moments.js"></script>
-<script type="module" src="assets/model/viewer.js"></script>
-<script src="assets/vendor/gsap/gsap.min.js"></script>
-<script src="assets/motion/hero-scene.js"></script>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ScopeHound LLC. All rights reserved. <a href="credits.html" class="hud-btn">Licensing credits</a></span>
+        <span>SITELOGIX 10-FT GRID // FAA PART 107 CERTIFIED // HUMAN-IN-THE-LOOP GOVERNED</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/cad-engine.js" defer></script>
 </body>
 </html>

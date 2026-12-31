@@ -6,6 +6,8 @@ This site is hosted with GitHub Pages at [lukedigitaldirt.com](https://lukedigit
 
 - Most site text, navigation, and page sections live in `content/site.json`.
 - Page shells are HTML files in the repository root. Styles and scripts live in `assets/`.
+- `DESIGN.md` holds the shared look: colors, type, the hound and how it moves.
+- `hound/` is the hound page, a working version. Nothing links to it yet and search engines are told to skip it. Prices are in `hound/js/settings.js` and the made-up sample jobs are in `hound/js/samples.js`. `hound/js/stage.js` is a built file, so don't edit it by hand. Checkout and file upload aren't hooked up.
 - The site editor is available at [lukedigitaldirt.com/admin.html](https://lukedigitaldirt.com/admin.html). It can preview edits and export JSON without signing in. When signed in, **Publish commits directly to the selected branch**, which defaults to `main`.
 
 ## Review changes before publishing

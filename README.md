@@ -1,12 +1,12 @@
 # lukedigitaldirt.com
 
-This site is hosted with GitHub Pages at [lukedigitaldirt.com](https://lukedigitaldirt.com/). Changes merged to `main` are published from the repository root.
+This site is hosted with GitHub Pages at [4d.scope-hound.com](https://4d.scope-hound.com/). Changes merged to `main` are published from the repository root.
 
 ## Editing the site
 
 - Most site text, navigation, and page sections live in `content/site.json`.
 - Page shells are HTML files in the repository root. Styles and scripts live in `assets/`.
-- The site editor is available at [lukedigitaldirt.com/admin.html](https://lukedigitaldirt.com/admin.html). It can preview edits and export JSON without signing in. When signed in, **Publish commits directly to the selected branch**, which defaults to `main`.
+- The site editor is available at [4d.scope-hound.com/admin.html](https://4d.scope-hound.com/admin.html). It can preview edits and export JSON without signing in. When signed in, **Publish commits directly to the selected branch**, which defaults to `main`.
 
 ## Review changes before publishing
 

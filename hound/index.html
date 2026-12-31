@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-look="orange">
+<head>
+<meta charset="utf-8">
+<title>Scope Hound | Bid reviews</title>
+<meta name="description" content="Send the bids for one trade. Get them back lined up on the same scope, with whatever nobody priced.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/ball-small-color.svg">
+<link rel="preload" href="fonts/hound-block-narrow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <a id="logo" href="#hero" aria-label="Scope Hound, back to the top"><img class="on-dark" src="img/lockup-light.svg" alt="" width="156" height="44"><img class="on-light" src="img/lockup-color.svg" alt="" width="156" height="44"></a>
+  <fieldset id="look"><legend class="hide">Color version</legend>
+    <label><input type="radio" name="look" value="orange" checked><i style="--a:#EE4E10;--b:#171615"></i><span>Orange</span></label>
+    <label><input type="radio" name="look" value="yellow"><i style="--a:#EE4E10;--b:#FFD100"></i><span>Add yellow</span></label></fieldset>
+  <a class="btn small" href="#buy">Buy a review</a>
+</header>
+<nav id="rail" aria-label="Sections"><a href="#gap">Who’s got it?</a><a href="#buy">Buy a review</a><a href="#report">What you get</a><a href="#dates">The schedule</a><a href="#reader">Who reads it</a><a href="#story">The story</a></nav>
+<main>
+  <section id="hero">
+    <div>
+      <h1 data-solid="light" aria-label="Is your low bid short?"><span>Is your</span><span>low bid</span><span>short?</span></h1>
+      <p>Send me the bids for one trade. I’ll read every page, line them up on the same scope and show you what nobody priced.</p>
+      <p class="acts"><a class="btn" href="#buy">Buy a review, <b data-from></b></a><a class="quiet" href="#gap">Let the hound show you</a></p>
+    </div>
+  </section>
+
+  <section class="leg" id="gap" data-shell="Low bid|Short bid"><div class="inside">
+    <h2 data-solid="dark" aria-label="Who’s got it?"><span>Who’s</span><span>got it?</span></h2>
+    <p class="lead">Two trades. Each one figures the other has it. Pick one and see what falls between them.</p>
+    <div id="pairs" class="chips" role="group" aria-label="Pick two trades"></div>
+    <div id="pair" aria-live="polite"></div>
+    <p class="say">Go find a name for it. If you can’t, that’s your gap, and you want it now, while it’s a line on a list.</p>
+    <p><a class="btn" href="#buy">Check my bids</a></p>
+  </div></section>
+
+  <section class="leg" id="buy" data-shell="One trade|One price"><div class="inside">
+    <h2 data-solid="dark" aria-label="Buy a review"><span>Buy a</span><span>review</span></h2>
+    <p class="lead">Seven answers, one price. You see it before you send anything.</p>
+    <form id="order"><div id="asks"></div>
+      <div id="sum"><p id="total-wrap"><output id="total"></output><span id="how"></span></p>
+        <ul><li>Your bids side by side, on the same scope</li><li>What’s missing, doubled up or left vague</li><li>The questions to send each bidder</li></ul>
+        <button class="btn ink" id="pay"></button><p id="paid" role="status"></p></div></form>
+  </div></section>
+
+  <section class="leg" id="report" data-shell="Side by side|Same scope"><div class="inside">
+    <h2 data-solid="dark" aria-label="What you get"><span>What</span><span>you get</span></h2>
+    <div id="review-tabs" class="chips" role="group" aria-label="Pick a sample"></div>
+    <div id="review"></div>
+  </div></section>
+
+  <section class="leg" id="dates" data-shell="Sign it|Ship it"><div class="inside">
+    <h2 data-solid="dark" aria-label="The schedule"><span>The</span><span>schedule</span></h2>
+    <div id="gantt-tabs" class="chips" role="group" aria-label="Pick a sample schedule"></div>
+    <div id="gantt"></div>
+  </div></section>
+
+  <section class="leg" id="reader" data-shell="The PM|The super"><div class="inside">
+    <h2 data-solid="dark" aria-label="I read every page"><span>I read</span><span>every page</span></h2>
+    <p class="lead">I’ve been the PM and the super. The hound helps me look. I do the reading.</p>
+    <ol id="steps"><li><h3>You send them</h3><p>One trade, every bid you’ve got, plus the drawings and specs they priced.</p></li><li><h3>I read them</h3><p>Front page to exclusions. Everything goes on the same list, so you’re comparing the same job.</p></li><li><h3>You make the call</h3><p>You get the leveled bids and the questions to ask. Who gets the job is up to you.</p></li></ol>
+    <p class="fine">A review compares the bids you send. It isn’t legal or engineering advice, and it doesn’t replace your own estimate.</p>
+  </div></section>
+
+  <section id="story" aria-label="The story"><div class="screen">
+    <div class="cap" data-at=".012 .155"><h2>You know this desk</h2><p>One trade, three bids, and none of them match.</p></div>
+    <div class="cap" data-at=".175 .335"><h2>It piles up</h2><p>By others. Not included. Per plans and specs. Everybody left something out.</p></div>
+    <div class="cap" data-at=".47 .625"><h2>Then you see it</h2><p>Put them side by side and there’s one row nobody priced.</p></div>
+    <div class="cap" data-at=".65 .79"><h2>So I built a hound</h2><p>I took the tools I had, and what I know from being the PM and the super, and made something to sniff it out.</p></div>
+    <div class="cap" data-at=".83 1.1"><h2>Still human</h2><p>The hound helps me find it. I’m the one who reads it, and you’re the one who decides.</p></div>
+  </div></section>
+
+  <section id="end"><div>
+    <h2 class="flat">Send me the bids</h2>
+    <p>Three bids, one trade, a small job. That’s <b data-from></b>, back in three business days.</p>
+    <p class="acts"><a class="btn ink" href="#buy">Buy a review</a><a class="quiet" href="mailto:luke@scope-hound.com">luke@scope-hound.com</a></p></div>
+    <img src="img/ball-color.svg" alt="" width="300" height="300">
+    <footer><p>Luke D’Amato, Scope Hound LLC, Connecticut</p><p>Working version. Nothing here gets charged or sent.</p><button id="pause" hidden aria-pressed="false">Pause motion</button></footer>
+  </section>
+</main>
+<script src="js/settings.js"></script><script src="js/price.js"></script><script src="js/samples.js"></script><script src="js/page.js"></script><script src="js/stage.js"></script>
+</body>
+</html>
